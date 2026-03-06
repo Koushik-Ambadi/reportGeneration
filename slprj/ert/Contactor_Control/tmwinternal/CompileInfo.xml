@@ -1,0 +1,726 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MF0 version="1.1" packageUris="http://schema.mathworks.com/mf0/ci/19700101 http://schema.mathworks.com/mf0/sl_modelref_info/R2022b http://schema.mathworks.com/mf0/slexec_mm_sto/R2022b_202202091112 http://schema.mathworks.com/mf0/sltp_mm/R2022b_202203181029">
+  <ModelRefInfoRepo.ModelRefInfoRoot type="ModelRefInfoRepo.ModelRefInfoRoot" uuid="80ffed0b-0b3c-4e8f-9555-2efb2ec07664">
+    <calibrationData type="ModelRefInfoRepo.CalibrationData" uuid="ee8cfb87-9149-44b3-abff-d66ca78c02fc">
+      <ModelName>Contactor_Control</ModelName>
+      <RootIOData>[{&quot;Name&quot;:&quot;VeConctl_nu_ContactorInput&quot;,&quot;Profile&quot;:&quot;&quot;},{&quot;Name&quot;:&quot;VeConctl_nu_ContactorOutput&quot;,&quot;Profile&quot;:&quot;&quot;}]</RootIOData>
+    </calibrationData>
+    <calibrationData type="ModelRefInfoRepo.CalibrationData" uuid="90ba19d6-de08-46f8-ae36-9f4950306c2c">
+      <ModelName>Precharge_Control_Seq</ModelName>
+      <RootIOData>[{&quot;Name&quot;:&quot;VeShunt_mA_Current&quot;,&quot;Profile&quot;:&quot;&quot;},{&quot;Name&quot;:&quot;VeConctl_mV_TotalBattPackVolt&quot;,&quot;Profile&quot;:&quot;&quot;},{&quot;Name&quot;:&quot;VeConctl_mV_TotalLoadVolt&quot;,&quot;Profile&quot;:&quot;&quot;},{&quot;Name&quot;:&quot;VeConctl_mV_negTerminalBattPackVolt&quot;,&quot;Profile&quot;:&quot;&quot;},{&quot;Name&quot;:&quot;VeConctl_mV_negTerminalLoadVolt&quot;,&quot;Profile&quot;:&quot;&quot;},{&quot;Name&quot;:&quot;VeConctl_mV_NegConCoilVolt&quot;,&quot;Profile&quot;:&quot;&quot;},{&quot;Name&quot;:&quot;VeConctl_mV_PosConCoilVolt&quot;,&quot;Profile&quot;:&quot;&quot;},{&quot;Name&quot;:&quot;VeConctl_nu_ContactorStatus&quot;,&quot;Profile&quot;:&quot;&quot;},{&quot;Name&quot;:&quot;VeConctl_mV_ConCtlCommand&quot;,&quot;Profile&quot;:&quot;&quot;},{&quot;Name&quot;:&quot;VeConctl_mV_ContactorFailReason&quot;,&quot;Profile&quot;:&quot;&quot;},{&quot;Name&quot;:&quot;VeConctl_mV_ContactorFault&quot;,&quot;Profile&quot;:&quot;&quot;}]</RootIOData>
+    </calibrationData>
+    <calibrationData type="ModelRefInfoRepo.CalibrationData" uuid="11328e21-ed75-45e9-97a4-de9bf34c03fa">
+      <ModelName>Opening_Seq_Cont_Direction</ModelName>
+      <RootIOData>[{&quot;Name&quot;:&quot;VeConctl_mA_Current&quot;,&quot;Profile&quot;:&quot;&quot;},{&quot;Name&quot;:&quot;VeConctl_mV_NegConCoilVolt&quot;,&quot;Profile&quot;:&quot;&quot;},{&quot;Name&quot;:&quot;VeConctl_mV_PosConCoilVolt&quot;,&quot;Profile&quot;:&quot;&quot;},{&quot;Name&quot;:&quot;VeConctl_mV_TotalBattPackVolt&quot;,&quot;Profile&quot;:&quot;&quot;},{&quot;Name&quot;:&quot;VeConctl_mV_TotalLoadVolt&quot;,&quot;Profile&quot;:&quot;&quot;},{&quot;Name&quot;:&quot;VeConctl_mV_negTerminalBattPackVolt&quot;,&quot;Profile&quot;:&quot;&quot;},{&quot;Name&quot;:&quot;VeConctl_mV_negTerminalLoadVolt&quot;,&quot;Profile&quot;:&quot;&quot;},{&quot;Name&quot;:&quot;VeConctl_nu_ConctlReq&quot;,&quot;Profile&quot;:&quot;&quot;},{&quot;Name&quot;:&quot;VeConctl_nu_ContactorStatus&quot;,&quot;Profile&quot;:&quot;&quot;},{&quot;Name&quot;:&quot;VeConctl_nu_ConctlCommand&quot;,&quot;Profile&quot;:&quot;&quot;},{&quot;Name&quot;:&quot;VeConctl_nu_ContactorFailReason&quot;,&quot;Profile&quot;:&quot;&quot;},{&quot;Name&quot;:&quot;VeConctl_nu_ContactorFault&quot;,&quot;Profile&quot;:&quot;&quot;}]</RootIOData>
+    </calibrationData>
+    <childModelRefInfo type="ModelRefInfoRepo.ChildModelRefInfo" uuid="c5a2122a-ee94-47e4-b284-f4b41d91b393">
+      <modelName>Contactor_Control</modelName>
+      <modelPath>Contactor_Control</modelPath>
+    </childModelRefInfo>
+    <childModelRefInfo type="ModelRefInfoRepo.ChildModelRefInfo" uuid="8a6cb137-048c-44f3-9c3c-0ae27a2108bd">
+      <hasAccelReference>true</hasAccelReference>
+      <modelName>Opening_Seq_Cont_Direction</modelName>
+      <modelPath>Contactor_Control:Opening_Seq_Cont_Direction</modelPath>
+    </childModelRefInfo>
+    <childModelRefInfo type="ModelRefInfoRepo.ChildModelRefInfo" uuid="330eafae-7d9e-4a6c-a519-5fbd10bcec09">
+      <hasAccelReference>true</hasAccelReference>
+      <modelName>Precharge_Control_Seq</modelName>
+      <modelPath>Contactor_Control:Precharge_Control_Seq</modelPath>
+    </childModelRefInfo>
+    <dataDictionary>Cont_ctl_sldd.sldd</dataDictionary>
+    <dataDictionarySet>Cont_ctl_sldd.sldd</dataDictionarySet>
+    <dataDictionarySetForDataTypeCheck>Cont_ctl_sldd.sldd</dataDictionarySetForDataTypeCheck>
+    <dataTransferInfos>AAFJTQAAAAAOAAAAOAAAAAYAAAAIAAAAAgAAAAAAAAAFAAAACAAAAAAAAAABAAAAAQAAAAAAAAAFAAQAAQAAAAEAAAAAAAAA</dataTransferInfos>
+    <defaultsCMapping>{&quot;Inports&quot;:&quot;{\&quot;Name\&quot;:\&quot;Default\&quot;,\&quot;Checksum\&quot;:\&quot;Default\&quot;,\&quot;PerInstancePropertiesChecksum\&quot;:\&quot;\&quot;,\&quot;MemorySectionName\&quot;:\&quot;None\&quot;,\&quot;MemorySectionChecksum\&quot;:\&quot;None\&quot;}&quot;,&quot;Outports&quot;:&quot;{\&quot;Name\&quot;:\&quot;Default\&quot;,\&quot;Checksum\&quot;:\&quot;Default\&quot;,\&quot;PerInstancePropertiesChecksum\&quot;:\&quot;\&quot;,\&quot;MemorySectionName\&quot;:\&quot;None\&quot;,\&quot;MemorySectionChecksum\&quot;:\&quot;None\&quot;}&quot;,&quot;ParameterArguments&quot;:&quot;{\&quot;Name\&quot;:\&quot;Default\&quot;,\&quot;Checksum\&quot;:\&quot;Default\&quot;,\&quot;PerInstancePropertiesChecksum\&quot;:\&quot;\&quot;,\&quot;MemorySectionName\&quot;:\&quot;None\&quot;,\&quot;MemorySectionChecksum\&quot;:\&quot;None\&quot;}&quot;,&quot;LocalParameters&quot;:&quot;{\&quot;Name\&quot;:\&quot;Default\&quot;,\&quot;Checksum\&quot;:\&quot;Default\&quot;,\&quot;PerInstancePropertiesChecksum\&quot;:\&quot;\&quot;,\&quot;MemorySectionName\&quot;:\&quot;None\&quot;,\&quot;MemorySectionChecksum\&quot;:\&quot;None\&quot;}&quot;,&quot;GlobalParameters&quot;:&quot;{\&quot;Name\&quot;:\&quot;Default\&quot;,\&quot;Checksum\&quot;:\&quot;Default\&quot;,\&quot;PerInstancePropertiesChecksum\&quot;:\&quot;\&quot;,\&quot;MemorySectionName\&quot;:\&quot;None\&quot;,\&quot;MemorySectionChecksum\&quot;:\&quot;None\&quot;}&quot;,&quot;InternalData&quot;:&quot;{\&quot;Name\&quot;:\&quot;Default\&quot;,\&quot;Checksum\&quot;:\&quot;Default\&quot;,\&quot;PerInstancePropertiesChecksum\&quot;:\&quot;\&quot;,\&quot;MemorySectionName\&quot;:\&quot;None\&quot;,\&quot;MemorySectionChecksum\&quot;:\&quot;None\&quot;}&quot;,&quot;SharedLocalDataStores&quot;:&quot;{\&quot;Name\&quot;:\&quot;Default\&quot;,\&quot;Checksum\&quot;:\&quot;Default\&quot;,\&quot;PerInstancePropertiesChecksum\&quot;:\&quot;\&quot;,\&quot;MemorySectionName\&quot;:\&quot;None\&quot;,\&quot;MemorySectionChecksum\&quot;:\&quot;None\&quot;}&quot;,&quot;GlobalDataStores&quot;:&quot;{\&quot;Name\&quot;:\&quot;Default\&quot;,\&quot;Checksum\&quot;:\&quot;Default\&quot;,\&quot;PerInstancePropertiesChecksum\&quot;:\&quot;\&quot;,\&quot;MemorySectionName\&quot;:\&quot;None\&quot;,\&quot;MemorySectionChecksum\&quot;:\&quot;None\&quot;}&quot;,&quot;Constants&quot;:&quot;{\&quot;Name\&quot;:\&quot;Default\&quot;,\&quot;Checksum\&quot;:\&quot;Default\&quot;,\&quot;PerInstancePropertiesChecksum\&quot;:\&quot;\&quot;,\&quot;MemorySectionName\&quot;:\&quot;None\&quot;,\&quot;MemorySectionChecksum\&quot;:\&quot;None\&quot;}&quot;,&quot;DataTransfers&quot;:&quot;{\&quot;Name\&quot;:\&quot;Default\&quot;,\&quot;Checksum\&quot;:\&quot;Default\&quot;,\&quot;PerInstancePropertiesChecksum\&quot;:\&quot;\&quot;,\&quot;MemorySectionName\&quot;:\&quot;None\&quot;,\&quot;MemorySectionChecksum\&quot;:\&quot;None\&quot;}&quot;,&quot;ModelData&quot;:&quot;{\&quot;Name\&quot;:\&quot;Default\&quot;,\&quot;Checksum\&quot;:\&quot;Default\&quot;,\&quot;PerInstancePropertiesChecksum\&quot;:\&quot;\&quot;,\&quot;MemorySectionName\&quot;:\&quot;None\&quot;,\&quot;MemorySectionChecksum\&quot;:\&quot;None\&quot;}&quot;,&quot;InitializeTerminate&quot;:&quot;{\&quot;Name\&quot;:\&quot;Default\&quot;,\&quot;Checksum\&quot;:\&quot;Default\&quot;,\&quot;PerInstancePropertiesChecksum\&quot;:\&quot;\&quot;,\&quot;MemorySectionName\&quot;:\&quot;None\&quot;,\&quot;MemorySectionChecksum\&quot;:\&quot;None\&quot;}&quot;,&quot;Execution&quot;:&quot;{\&quot;Name\&quot;:\&quot;Default\&quot;,\&quot;Checksum\&quot;:\&quot;Default\&quot;,\&quot;PerInstancePropertiesChecksum\&quot;:\&quot;\&quot;,\&quot;MemorySectionName\&quot;:\&quot;None\&quot;,\&quot;MemorySectionChecksum\&quot;:\&quot;None\&quot;}&quot;,&quot;SharedUtility&quot;:&quot;{\&quot;Name\&quot;:\&quot;Default\&quot;,\&quot;Checksum\&quot;:\&quot;Default\&quot;,\&quot;PerInstancePropertiesChecksum\&quot;:\&quot;\&quot;,\&quot;MemorySectionName\&quot;:\&quot;None\&quot;,\&quot;MemorySectionChecksum\&quot;:\&quot;None\&quot;}&quot;}</defaultsCMapping>
+    <fundamentalSampleTimePeriod>.001</fundamentalSampleTimePeriod>
+    <globalVariables>#Contactor_Input#Cont_ctl_sldd.sldd#</globalVariables>
+    <globalVariables>#Contactor_Output#Cont_ctl_sldd.sldd#</globalVariables>
+    <globalVariables>#KeConctl_A_PrechrgOverCur#Cont_ctl_sldd.sldd#</globalVariables>
+    <globalVariables>#KeConctl_V_ContactorWeldV#Cont_ctl_sldd.sldd#</globalVariables>
+    <globalVariables>#KeConctl_V_PrechgStuckOpenV#Cont_ctl_sldd.sldd#</globalVariables>
+    <globalVariables>#KeConctl_V_PrechrgStuckOpenV#Cont_ctl_sldd.sldd#</globalVariables>
+    <globalVariables>#KeConctl_mA_DoubleDCContactorWeldedSetValue#Cont_ctl_sldd.sldd#</globalVariables>
+    <globalVariables>#KeConctl_ms_ContactorStgrTime#Cont_ctl_sldd.sldd#</globalVariables>
+    <globalVariables>#KeConctl_ms_ContactorWeldTO#Cont_ctl_sldd.sldd#</globalVariables>
+    <globalVariables>#KeConctl_ms_DoubleDCContactorWeldedSetTime#Cont_ctl_sldd.sldd#</globalVariables>
+    <globalVariables>#KeConctl_ms_NegDCContactorStuckOpenSetTime#Cont_ctl_sldd.sldd#</globalVariables>
+    <globalVariables>#KeConctl_ms_PosDCContactorStuckOpenSetTime#Cont_ctl_sldd.sldd#</globalVariables>
+    <globalVariables>#KeConctl_ms_PrechrgOverCurTime#Cont_ctl_sldd.sldd#</globalVariables>
+    <globalVariables>#KeConctl_ms_PrechrgVoltCheckTO#Cont_ctl_sldd.sldd#</globalVariables>
+    <globalVariables>#KeConctl_ms_SystemPrechargeFailSetTime#Cont_ctl_sldd.sldd#</globalVariables>
+    <globalVariables>#KeConctl_mv_CoilVoltThreshold#Cont_ctl_sldd.sldd#</globalVariables>
+    <globalVariables>#KeConctl_mv_ContactorClosedVolt#Cont_ctl_sldd.sldd#</globalVariables>
+    <globalVariables>#KeConctl_mv_ContactorWeldV#Cont_ctl_sldd.sldd#</globalVariables>
+    <globalVariables>#KeConctl_nu_ContactorStatusClose#Cont_ctl_sldd.sldd#</globalVariables>
+    <globalVariables>#KeConctl_nu_ContactorStatusOpen#Cont_ctl_sldd.sldd#</globalVariables>
+    <globalVariables>#KeConctl_nu_OpenReq#Cont_ctl_sldd.sldd#</globalVariables>
+    <globalVariables>#KeConctl_nu_PowerEnable#Cont_ctl_sldd.sldd#</globalVariables>
+    <globalVariables>#KeConctl_nu_contClose#Cont_ctl_sldd.sldd#</globalVariables>
+    <globalVariables>#KeConctl_nu_contOpen#Cont_ctl_sldd.sldd#</globalVariables>
+    <globalVariables>#KeConctl_pct_PrechargeTimeoutPercentage#Cont_ctl_sldd.sldd#</globalVariables>
+    <globalVariables>#KeConctl_pct_PrechrgVoltCheck#Cont_ctl_sldd.sldd#</globalVariables>
+    <hasBlockWithPeriodicDiscreteSampleTime>true</hasBlockWithPeriodicDiscreteSampleTime>
+    <hasBwsAccessed>true</hasBwsAccessed>
+    <hasBwsAccessedByAnyModel>true</hasBwsAccessedByAnyModel>
+    <hasNonVirtualConstantTs>true</hasNonVirtualConstantTs>
+    <hasStatesModifiedInOutputUpdate>true</hasStatesModifiedInOutputUpdate>
+    <inports type="ModelRefInfoRepo.InportInformation" uuid="e09e1b79-7da5-4e85-a681-5d3e005a72d4">
+      <isNotDerivPort>true</isNotDerivPort>
+      <RTWSignalIdentifier>VeConctl_nu_ContactorInput</RTWSignalIdentifier>
+      <designMax>inf</designMax>
+      <designMin>-inf</designMin>
+      <indexType>2</indexType>
+      <rateInfos type="ModelRefInfoRepo.RateInfo">
+        <compiled>true</compiled>
+        <nonFcnCallPartitionName>D1</nonFcnCallPartitionName>
+        <period>.001</period>
+        <priority>40</priority>
+        <rateIdx>0</rateIdx>
+      </rateInfos>
+      <resolvedSignalObject></resolvedSignalObject>
+      <executionInterface type="ModelRefInfoRepo.InputExecutionInterface" uuid="67bb220f-fe12-45c4-9e37-d6349896f2b9"/>
+      <sigNameToEMVCEMap type="ModelRefInfoRepo.SigNameEMVCEInfo" uuid="d3a1b247-dcc4-4204-857a-05598d5e6631"/>
+    </inports>
+    <isBdInSimModeForSimCodegenVariants>false</isBdInSimModeForSimCodegenVariants>
+    <isInlineParamsOn>true</isInlineParamsOn>
+    <isOrigInportVirtualBus>false</isOrigInportVirtualBus>
+    <isOrigOutportVirtualBus>false</isOrigOutportVirtualBus>
+    <loggingSaveFormat>2</loggingSaveFormat>
+    <maxFreqHz>-1.0</maxFreqHz>
+    <numDataInputPorts>1</numDataInputPorts>
+    <numLoggableJacobianDStates>0</numLoggableJacobianDStates>
+    <origInportBusType></origInportBusType>
+    <origOutportBusOutputAsStruct>false</origOutportBusOutputAsStruct>
+    <origOutportBusType>Contactor_Output</origOutportBusType>
+    <outports type="ModelRefInfoRepo.OutportInformation" uuid="b7e46420-a582-48bb-8226-8fdc5d6eccbb">
+      <designMax>inf</designMax>
+      <designMin>-inf</designMin>
+      <rateInfos type="ModelRefInfoRepo.RateInfo">
+        <compiled>true</compiled>
+        <nonFcnCallPartitionName>D1</nonFcnCallPartitionName>
+        <period>.001</period>
+        <priority>40</priority>
+        <rateIdx>0</rateIdx>
+      </rateInfos>
+      <resolvedSignalObject></resolvedSignalObject>
+      <executionInterface type="ModelRefInfoRepo.OutputExecutionInterface" uuid="e090e2f1-faf6-46a5-971d-027e8bff57e9"/>
+      <sigNameToEMVCEMap type="ModelRefInfoRepo.SigNameEMVCEInfo" uuid="cbc0e906-554c-4b69-973a-9fe842dcd80d"/>
+    </outports>
+    <removeResetFunc>true</removeResetFunc>
+    <runtimeNonFcnCallRateInfos type="ModelRefInfoRepo.RateInfo">
+      <compiled>true</compiled>
+      <nonFcnCallPartitionName>D1</nonFcnCallPartitionName>
+      <period>.001</period>
+      <priority>40</priority>
+      <rateIdx>0</rateIdx>
+    </runtimeNonFcnCallRateInfos>
+    <sampleTimeInheritanceRule>2</sampleTimeInheritanceRule>
+    <solverStatusFlags>323</solverStatusFlags>
+    <standaloneEnumInfos type="ModelRefInfoRepo.StandaloneEnumInfo" uuid="2175da08-78f6-4794-a8c0-a98fc8e4f3b0">
+      <defaultValue>StartPrecharge</defaultValue>
+      <enumName>PreChargeContactorEvent</enumName>
+      <labels>StartPrecharge</labels>
+      <labels>StartBusJoin</labels>
+      <labels>CloseNegContTimeout</labels>
+      <labels>NegContConfirmedClosed</labels>
+      <labels>BusPrechgTimeout</labels>
+      <labels>BusPrechgOverCurrent</labels>
+      <labels>BusPrechgComplete</labels>
+      <labels>ClosePosContTimeout</labels>
+      <labels>PosContConfirmedClosed</labels>
+      <labels>FCNegContClose</labels>
+      <labels>NegFCContConfimredClosed</labels>
+      <labels>PosFCContConfirmedClose</labels>
+      <labels>BusjoinCloseNegCont</labels>
+      <labels>BusJoinTimeout</labels>
+      <labels>BusJoinStaggerElapsed</labels>
+      <labels>BusJoinStaggerFCNegElapsed</labels>
+      <labels>BusJoinStaggerFCPosElapsed</labels>
+      <labels>ContPowerEnableStaggerElapsed</labels>
+      <labels>BusJoinContPowerEnableStaggerElapsed</labels>
+      <labels>FCPosContClose</labels>
+      <labels>PosContConfirmedOpen</labels>
+      <labels>NegContConfirmedOpen</labels>
+      <labels>ContactorOpenSeqComplete</labels>
+      <labels>PosFCContConfirmedClosed</labels>
+      <labels>NegFCContConfirmedClosed</labels>
+      <storageType>int32</storageType>
+      <values>0</values>
+      <values>1</values>
+      <values>2</values>
+      <values>3</values>
+      <values>4</values>
+      <values>5</values>
+      <values>6</values>
+      <values>7</values>
+      <values>8</values>
+      <values>9</values>
+      <values>10</values>
+      <values>11</values>
+      <values>12</values>
+      <values>13</values>
+      <values>14</values>
+      <values>15</values>
+      <values>16</values>
+      <values>17</values>
+      <values>18</values>
+      <values>19</values>
+      <values>20</values>
+      <values>21</values>
+      <values>22</values>
+      <values>23</values>
+      <values>24</values>
+    </standaloneEnumInfos>
+    <standaloneEnumInfos type="ModelRefInfoRepo.StandaloneEnumInfo" uuid="17e3963f-5b28-48de-8a0a-3a1d1b79a831">
+      <defaultValue>Standby</defaultValue>
+      <enumName>PrechargeContactorState</enumName>
+      <labels>Standby</labels>
+      <labels>CloseNegCont</labels>
+      <labels>ClosePrechrgCont</labels>
+      <labels>ClosePosCont</labels>
+      <labels>FastChargeReady</labels>
+      <labels>ClosefcNegCont</labels>
+      <labels>ClosefcPosCont</labels>
+      <labels>PrechrgComplete</labels>
+      <labels>PrechrgFault</labels>
+      <labels>BusJoinVoltCheck</labels>
+      <labels>BusJoinStagger</labels>
+      <labels>BusJoinComplete</labels>
+      <labels>OpenPosCont</labels>
+      <labels>OpenPrechrgCont</labels>
+      <labels>OpenNegCont</labels>
+      <storageType>int32</storageType>
+      <values>0</values>
+      <values>1</values>
+      <values>2</values>
+      <values>3</values>
+      <values>4</values>
+      <values>5</values>
+      <values>6</values>
+      <values>7</values>
+      <values>8</values>
+      <values>9</values>
+      <values>10</values>
+      <values>11</values>
+      <values>12</values>
+      <values>13</values>
+      <values>14</values>
+    </standaloneEnumInfos>
+    <standaloneEnumInfos type="ModelRefInfoRepo.StandaloneEnumInfo" uuid="7e495d41-4bad-4358-8ab2-1040784fc3e8">
+      <defaultValue>None</defaultValue>
+      <enumName>PrechargeContactorFailReason</enumName>
+      <labels>None</labels>
+      <labels>NegContFailToClose</labels>
+      <labels>PosContFailToClose</labels>
+      <labels>FCNegContFailToClose</labels>
+      <labels>FCPosContFailToClose</labels>
+      <labels>PreChargeFailToClose</labels>
+      <labels>PrechargeTimeOut</labels>
+      <labels>PrechargeOverCurrent</labels>
+      <labels>PrechargeTooFast</labels>
+      <labels>PosContFailToOpen</labels>
+      <labels>NegContFailToOpen</labels>
+      <labels>DoubleDCContWelded</labels>
+      <labels>SystemPrechargeFail</labels>
+      <storageType>int32</storageType>
+      <values>0</values>
+      <values>1</values>
+      <values>2</values>
+      <values>3</values>
+      <values>4</values>
+      <values>5</values>
+      <values>6</values>
+      <values>7</values>
+      <values>8</values>
+      <values>10</values>
+      <values>11</values>
+      <values>12</values>
+      <values>13</values>
+    </standaloneEnumInfos>
+    <standaloneEnumInfos type="ModelRefInfoRepo.StandaloneEnumInfo" uuid="9e4ad041-33b4-42af-be13-5a763ed10355">
+      <defaultValue>PrechrgFail</defaultValue>
+      <enumName>PrechargeContactorFault</enumName>
+      <labels>PrechrgFail</labels>
+      <labels>NegContactorStuckOpen</labels>
+      <labels>PrechrgOvercurrent</labels>
+      <labels>PrechrgTimeout</labels>
+      <labels>PosContactorStuckOpen</labels>
+      <labels>PosDCContactorWelded</labels>
+      <labels>NegDCContactorWelded</labels>
+      <labels>DoubleDCContactorWelded</labels>
+      <storageType>int32</storageType>
+      <values>0</values>
+      <values>1</values>
+      <values>2</values>
+      <values>3</values>
+      <values>4</values>
+      <values>5</values>
+      <values>6</values>
+      <values>7</values>
+    </standaloneEnumInfos>
+    <timingAndTaskingRegistry>&lt;?xml version=&quot;1.0&quot;?&gt;
+&lt;slexec_sto version=&quot;1.1&quot; packageUris=&quot;http://schema.mathworks.com/mf0/slexec_mm_sto/R2022b_202202091112&quot;&gt;
+  &lt;sto.Registry type=&quot;sto.Registry&quot; uuid=&quot;9377877b-b535-4551-90a7-06618793f2fb&quot;&gt;
+    &lt;executionSpec&gt;Undetermined&lt;/executionSpec&gt;
+    &lt;clockRegistry type=&quot;sto.ClockRegistry&quot; uuid=&quot;c4873757-e4bd-4cbc-94d5-fb51119af4c4&quot;&gt;
+      &lt;clocks type=&quot;sto.Timer&quot; uuid=&quot;c07dc7ea-27df-4a5d-9021-9b4cd60fd94e&quot;&gt;
+        &lt;clockTickConstraint&gt;PeriodicWithFixedResolution&lt;/clockTickConstraint&gt;
+        &lt;computedFundamentalDiscretePeriod&gt;.001&lt;/computedFundamentalDiscretePeriod&gt;
+        &lt;resolution&gt;.001&lt;/resolution&gt;
+        &lt;timeAdvanceMode&gt;FixedStep&lt;/timeAdvanceMode&gt;
+        &lt;rates type=&quot;sto.ClassicPeriodicDiscreteRate&quot; uuid=&quot;b2fdbb79-35ef-4227-8446-c33b0fdebb85&quot;&gt;
+          &lt;annotation&gt;D1&lt;/annotation&gt;
+          &lt;colorIndex&gt;2&lt;/colorIndex&gt;
+          &lt;description&gt;Discrete 1&lt;/description&gt;
+          &lt;taskId&gt;_task0&lt;/taskId&gt;
+          &lt;rateSpec type=&quot;sto.RateSpec&quot; uuid=&quot;ef3a5251-193e-4082-8981-3dfd2cff562a&quot;&gt;
+            &lt;period&gt;.001&lt;/period&gt;
+            &lt;rateType&gt;ClassicPeriodicDiscrete&lt;/rateType&gt;
+          &lt;/rateSpec&gt;
+        &lt;/rates&gt;
+        &lt;baseRate type=&quot;sto.ClassicPeriodicDiscreteRate&quot; uuid=&quot;46eb45a3-62b5-4b3c-9ff6-2988f95ffc3b&quot;&gt;
+          &lt;annotation&gt;D1&lt;/annotation&gt;
+          &lt;colorIndex&gt;2&lt;/colorIndex&gt;
+          &lt;description&gt;Discrete 1&lt;/description&gt;
+          &lt;taskId&gt;_task0&lt;/taskId&gt;
+          &lt;rateSpec type=&quot;sto.RateSpec&quot; uuid=&quot;6c9af96f-2a52-4124-bc4b-cea178e6e872&quot;&gt;
+            &lt;period&gt;.001&lt;/period&gt;
+            &lt;rateType&gt;ClassicPeriodicDiscrete&lt;/rateType&gt;
+          &lt;/rateSpec&gt;
+        &lt;/baseRate&gt;
+      &lt;/clocks&gt;
+      &lt;clocks type=&quot;sto.Event&quot; uuid=&quot;e57554a3-2924-4c56-8911-ff108bd8009e&quot;&gt;
+        &lt;eventType&gt;PARAMETER_CHANGE_EVENT&lt;/eventType&gt;
+        &lt;cNum&gt;1&lt;/cNum&gt;
+        &lt;clockType&gt;Event&lt;/clockType&gt;
+        &lt;identifier&gt;ParameterChangeEvent&lt;/identifier&gt;
+        &lt;rates type=&quot;sto.ModelWideEventRate&quot; uuid=&quot;f01a222e-59dd-482f-99c5-77531a313742&quot;&gt;
+          &lt;clockId&gt;ParameterChangeEvent&lt;/clockId&gt;
+          &lt;rateIdx&gt;-1&lt;/rateIdx&gt;
+          &lt;taskId&gt;ModelWideParameterChangeEvent&lt;/taskId&gt;
+          &lt;useForExecution&gt;NotForExecution&lt;/useForExecution&gt;
+          &lt;rateSpec type=&quot;sto.RateSpec&quot; uuid=&quot;f622fea4-2de8-424b-9376-aacf36308400&quot;&gt;
+            &lt;period&gt;inf&lt;/period&gt;
+            &lt;rateType&gt;ModelWideParameterChangeEvent&lt;/rateType&gt;
+          &lt;/rateSpec&gt;
+        &lt;/rates&gt;
+      &lt;/clocks&gt;
+      &lt;timeAdvanceMode&gt;FixedStep&lt;/timeAdvanceMode&gt;
+    &lt;/clockRegistry&gt;
+    &lt;taskRegistry type=&quot;sto.TaskRegistry&quot; uuid=&quot;e5dbc96b-f188-4dbc-84f4-c3abce6417a7&quot;&gt;
+      &lt;rootTaskHierarchyElements type=&quot;sto.Task&quot; uuid=&quot;f65ea249-a122-48b5-b652-dcbd6d887e54&quot;&gt;
+        &lt;isExplicit&gt;true&lt;/isExplicit&gt;
+        &lt;rates type=&quot;sto.ModelWideEventRate&quot; uuid=&quot;b89c9dc8-7995-4d16-bdae-27a43bd50d7a&quot;&gt;
+          &lt;clockId&gt;ParameterChangeEvent&lt;/clockId&gt;
+          &lt;rateIdx&gt;-1&lt;/rateIdx&gt;
+          &lt;taskId&gt;ModelWideParameterChangeEvent&lt;/taskId&gt;
+          &lt;useForExecution&gt;NotForExecution&lt;/useForExecution&gt;
+          &lt;rateSpec type=&quot;sto.RateSpec&quot; uuid=&quot;8ac1e38e-194d-4136-99c8-829dad30d97c&quot;&gt;
+            &lt;period&gt;inf&lt;/period&gt;
+            &lt;rateType&gt;ModelWideParameterChangeEvent&lt;/rateType&gt;
+          &lt;/rateSpec&gt;
+        &lt;/rates&gt;
+        &lt;schedulingClockId&gt;ParameterChangeEvent&lt;/schedulingClockId&gt;
+        &lt;elementType&gt;Task&lt;/elementType&gt;
+        &lt;identifier&gt;ModelWideParameterChangeEvent&lt;/identifier&gt;
+        &lt;priority&gt;-1&lt;/priority&gt;
+      &lt;/rootTaskHierarchyElements&gt;
+      &lt;rootTaskHierarchyElements type=&quot;sto.Task&quot; uuid=&quot;49f0560b-9f74-4544-9f3a-57999d5d2f95&quot;&gt;
+        &lt;isExecutable&gt;true&lt;/isExecutable&gt;
+        &lt;orderIndex&gt;1&lt;/orderIndex&gt;
+        &lt;rates type=&quot;sto.ClassicPeriodicDiscreteRate&quot; uuid=&quot;58a3eba8-5835-4ba3-8677-222397599cc2&quot;&gt;
+          &lt;annotation&gt;D1&lt;/annotation&gt;
+          &lt;colorIndex&gt;2&lt;/colorIndex&gt;
+          &lt;description&gt;Discrete 1&lt;/description&gt;
+          &lt;taskId&gt;_task0&lt;/taskId&gt;
+          &lt;rateSpec type=&quot;sto.RateSpec&quot; uuid=&quot;cb36dac6-df73-42b8-b59a-bb58df50bd22&quot;&gt;
+            &lt;period&gt;.001&lt;/period&gt;
+            &lt;rateType&gt;ClassicPeriodicDiscrete&lt;/rateType&gt;
+          &lt;/rateSpec&gt;
+        &lt;/rates&gt;
+        &lt;elementType&gt;Task&lt;/elementType&gt;
+        &lt;identifier&gt;_task0&lt;/identifier&gt;
+        &lt;priority&gt;40&lt;/priority&gt;
+      &lt;/rootTaskHierarchyElements&gt;
+      &lt;taskDependencyGraph type=&quot;sto.SerializedTaskConnectionList&quot; uuid=&quot;d663f76f-003a-43a0-8c1f-2c48013e9e45&quot;&gt;
+        &lt;taskIdentifier&gt;_task0&lt;/taskIdentifier&gt;
+      &lt;/taskDependencyGraph&gt;
+      &lt;taskDependencyGraph type=&quot;sto.SerializedTaskConnectionList&quot; uuid=&quot;78a13ecc-f6d1-4673-955e-fed042f1a844&quot;&gt;
+        &lt;clockIdentifier&gt;ParameterChangeEvent&lt;/clockIdentifier&gt;
+        &lt;taskIdentifier&gt;ModelWideParameterChangeEvent&lt;/taskIdentifier&gt;
+      &lt;/taskDependencyGraph&gt;
+      &lt;taskPriorityDirection&gt;HighNumberLast&lt;/taskPriorityDirection&gt;
+    &lt;/taskRegistry&gt;
+  &lt;/sto.Registry&gt;
+&lt;/slexec_sto&gt;</timingAndTaskingRegistry>
+    <zeroInternalMemoryAtStartupUnchecked>true</zeroInternalMemoryAtStartupUnchecked>
+    <FMUBlockMap type="ModelRefInfoRepo.FMUBlockInfo" uuid="c5189472-ad2f-4e2a-9d6e-64c460c6797b"/>
+    <codeGenInfo type="ModelRefInfoRepo.CodeGenInformation" uuid="697a3ca1-98a6-47f0-86c7-ce74e4e8c186"/>
+    <compiledVariantInfos type="ModelRefInfoRepo.CompiledVariantInfoMap" uuid="e1a9962b-ef23-4e7d-a909-e24a2941fd6a">
+      <entries type="ModelRefInfoRepo.CompiledVariantInfo" uuid="560b6c94-51a4-4b29-a441-1c70ff63f535">
+        <IsActive>true</IsActive>
+        <IsInCodegen>true</IsInCodegen>
+        <modelBlockPath>Contactor_Control/Contactor_Control_MainSubsystem/Contactor_Control_Subsystem/Cont_Close_Subsystem/Precharge_Control_Seq</modelBlockPath>
+      </entries>
+      <entries type="ModelRefInfoRepo.CompiledVariantInfo" uuid="e9e7a8a4-8d92-4e8c-8d00-fa6d1f58a9c5">
+        <IsActive>true</IsActive>
+        <IsInCodegen>true</IsInCodegen>
+        <modelBlockPath>Contactor_Control/Contactor_Control_MainSubsystem/Contactor_Control_Subsystem/Cont_Open_Subsystem/Opening_Seq_Cont_Direction</modelBlockPath>
+      </entries>
+    </compiledVariantInfos>
+    <configSettingsForConsistencyChecks type="ModelRefInfoRepo.ConfigSettingsForConsistencyChecks" uuid="76c595b1-0ec6-43e0-b6fc-3060c2c2da12">
+      <consistentOutportInitialization>true</consistentOutportInitialization>
+      <fixedStepSize>.001</fixedStepSize>
+      <frameDiagnosticSetting>2</frameDiagnosticSetting>
+      <hasHybridSampleTime>true</hasHybridSampleTime>
+      <optimizedInitCode>true</optimizedInitCode>
+      <signalLoggingSaveFormat>2</signalLoggingSaveFormat>
+      <simSIMDOptimization>1</simSIMDOptimization>
+      <solverName>FixedStepDiscrete</solverName>
+      <solverType>SOLVER_TYPE_FIXEDSTEP</solverType>
+      <useDivForNetSlopComp>2</useDivForNetSlopComp>
+      <hardwareSettings type="ModelRefInfoRepo.HardwareSettings" uuid="d0d05c7a-7491-4fab-aee9-4bbc697ecc85">
+        <prodBitPerChar>8</prodBitPerChar>
+        <prodBitPerDouble>64</prodBitPerDouble>
+        <prodBitPerFloat>32</prodBitPerFloat>
+        <prodBitPerInt>32</prodBitPerInt>
+        <prodBitPerLong>32</prodBitPerLong>
+        <prodBitPerLongLong>64</prodBitPerLongLong>
+        <prodBitPerPointer>32</prodBitPerPointer>
+        <prodBitPerPtrDiffT>32</prodBitPerPtrDiffT>
+        <prodBitPerShort>16</prodBitPerShort>
+        <prodBitPerSizeT>32</prodBitPerSizeT>
+        <prodEndianess>1</prodEndianess>
+        <prodLargestAtomicFloat>1</prodLargestAtomicFloat>
+        <prodLargestAtomicInteger>3</prodLargestAtomicInteger>
+        <prodLongLongMode>true</prodLongLongMode>
+        <prodShiftRight>true</prodShiftRight>
+        <prodWordSize>32</prodWordSize>
+      </hardwareSettings>
+    </configSettingsForConsistencyChecks>
+    <controllableInputRatesMap type="ModelRefInfoRepo.VarTsUIDMap" uuid="e1fb5378-a35e-4ae3-8c70-a7113b616982"/>
+    <controllableOutputRatesMap type="ModelRefInfoRepo.VarTsUIDMap" uuid="629f8bf5-7149-4fac-acca-99b8867be93a"/>
+    <dataPortGroup type="ModelRefInfoRepo.DataPortGroup" uuid="c19b0ca0-5817-422a-82cf-54adabf15a16">
+      <compDataInputPorts>0</compDataInputPorts>
+      <compDataOutputPorts>0</compDataOutputPorts>
+      <dataInputPorts>0</dataInputPorts>
+      <dataOutputPorts>0</dataOutputPorts>
+    </dataPortGroup>
+    <expFcnUnconnectedDataPortGroup type="ModelRefInfoRepo.DataPortGroup" uuid="b340188d-8c9d-4c45-ac49-aad94472c7a4"/>
+    <interfaceParameterInfo type="ModelRefInfoRepo.InterfaceParameterInfo" uuid="d3774938-cbb8-4c9f-8562-21ffd59ed2b9">
+      <globalVariables type="ModelRefInfoRepo.BuiltinParameter" uuid="d7b74ab6-f515-426e-b1bf-5602278237e6">
+        <dimensions>1</dimensions>
+        <dimensions>1</dimensions>
+        <isUsed>true</isUsed>
+        <netSVCE>true</netSVCE>
+        <numDimensions>2</numDimensions>
+        <parameterName>KeConctl_V_PrechrgStuckOpenV</parameterName>
+      </globalVariables>
+      <globalVariables type="ModelRefInfoRepo.BuiltinParameter" uuid="2c438109-006e-4546-8941-d7c6f9ce4026">
+        <dimensions>1</dimensions>
+        <dimensions>1</dimensions>
+        <isUsed>true</isUsed>
+        <netSVCE>true</netSVCE>
+        <numDimensions>2</numDimensions>
+        <parameterName>KeConctl_ms_PosDCContactorStuckOpenSetTime</parameterName>
+      </globalVariables>
+      <globalVariables type="ModelRefInfoRepo.BuiltinParameter" uuid="70db29ee-60f9-44b4-b62c-3854dfc38c99">
+        <dimensions>1</dimensions>
+        <dimensions>1</dimensions>
+        <isUsed>true</isUsed>
+        <netSVCE>true</netSVCE>
+        <numDimensions>2</numDimensions>
+        <parameterName>KeConctl_mv_CoilVoltThreshold</parameterName>
+      </globalVariables>
+      <globalVariables type="ModelRefInfoRepo.BuiltinParameter" uuid="4dda8868-c4ac-4ba1-bc41-982e0fc8ce9f">
+        <dimensions>1</dimensions>
+        <dimensions>1</dimensions>
+        <isUsed>true</isUsed>
+        <netSVCE>true</netSVCE>
+        <numDimensions>2</numDimensions>
+        <parameterName>KeConctl_mv_ContactorWeldV</parameterName>
+      </globalVariables>
+      <globalVariables type="ModelRefInfoRepo.BuiltinParameter" uuid="e70b603e-0611-45a4-a2b5-38853dd0d51e">
+        <dimensions>1</dimensions>
+        <dimensions>1</dimensions>
+        <isUsed>true</isUsed>
+        <netSVCE>true</netSVCE>
+        <numDimensions>2</numDimensions>
+        <parameterName>KeConctl_nu_ContactorStatusOpen</parameterName>
+      </globalVariables>
+      <globalVariables type="ModelRefInfoRepo.BuiltinParameter" uuid="2adbbb69-5d7a-446f-8ec8-90493b615b61">
+        <dimensions>1</dimensions>
+        <dimensions>1</dimensions>
+        <isUsed>true</isUsed>
+        <netSVCE>true</netSVCE>
+        <numDimensions>2</numDimensions>
+        <parameterName>KeConctl_nu_PowerEnable</parameterName>
+      </globalVariables>
+      <globalVariables type="ModelRefInfoRepo.BuiltinParameter" uuid="13d1dec4-5634-4055-9055-45bbea931c3e">
+        <dimensions>1</dimensions>
+        <dimensions>1</dimensions>
+        <isUsed>true</isUsed>
+        <netSVCE>true</netSVCE>
+        <numDimensions>2</numDimensions>
+        <parameterName>KeConctl_nu_contClose</parameterName>
+      </globalVariables>
+      <globalVariables type="ModelRefInfoRepo.BuiltinParameter" uuid="391052b6-08c6-422c-a8a7-01b7e44214ba">
+        <dimensions>1</dimensions>
+        <dimensions>1</dimensions>
+        <isUsed>true</isUsed>
+        <netSVCE>true</netSVCE>
+        <numDimensions>2</numDimensions>
+        <parameterName>KeConctl_nu_contOpen</parameterName>
+      </globalVariables>
+      <globalVariables type="ModelRefInfoRepo.BuiltinParameter" uuid="43c8ae18-3d6e-4240-a25b-4916b14ce83b">
+        <dimensions>1</dimensions>
+        <dimensions>1</dimensions>
+        <isUsed>true</isUsed>
+        <netSVCE>true</netSVCE>
+        <numDimensions>2</numDimensions>
+        <parameterName>KeConctl_pct_PrechargeTimeoutPercentage</parameterName>
+      </globalVariables>
+      <globalVariables type="ModelRefInfoRepo.BuiltinParameter" uuid="3db27588-c6b7-42b2-9b8b-6ced69c55005">
+        <datatypeID>1</datatypeID>
+        <dimensions>1</dimensions>
+        <dimensions>1</dimensions>
+        <isUsed>true</isUsed>
+        <netSVCE>true</netSVCE>
+        <numDimensions>2</numDimensions>
+        <parameterName>KeConctl_ms_PrechrgOverCurTime</parameterName>
+      </globalVariables>
+      <globalVariables type="ModelRefInfoRepo.BuiltinParameter" uuid="5bf95091-7cd1-462e-9b37-a23ac64de479">
+        <datatypeID>5</datatypeID>
+        <dimensions>1</dimensions>
+        <dimensions>1</dimensions>
+        <isUsed>true</isUsed>
+        <netSVCE>true</netSVCE>
+        <numDimensions>2</numDimensions>
+        <parameterName>KeConctl_ms_ContactorStgrTime</parameterName>
+      </globalVariables>
+      <globalVariables type="ModelRefInfoRepo.BuiltinParameter" uuid="7ff0e58b-8430-4954-974c-fcfe65e4b8c9">
+        <datatypeID>5</datatypeID>
+        <dimensions>1</dimensions>
+        <dimensions>1</dimensions>
+        <isUsed>true</isUsed>
+        <netSVCE>true</netSVCE>
+        <numDimensions>2</numDimensions>
+        <parameterName>KeConctl_ms_ContactorWeldTO</parameterName>
+      </globalVariables>
+      <globalVariables type="ModelRefInfoRepo.BuiltinParameter" uuid="efbe46ad-fd0c-48dc-8c5a-da999a0ad78f">
+        <datatypeID>5</datatypeID>
+        <dimensions>1</dimensions>
+        <dimensions>1</dimensions>
+        <isUsed>true</isUsed>
+        <netSVCE>true</netSVCE>
+        <numDimensions>2</numDimensions>
+        <parameterName>KeConctl_ms_DoubleDCContactorWeldedSetTime</parameterName>
+      </globalVariables>
+      <globalVariables type="ModelRefInfoRepo.BuiltinParameter" uuid="578fb9e0-b57f-4589-93db-3deadbe3ef72">
+        <datatypeID>5</datatypeID>
+        <dimensions>1</dimensions>
+        <dimensions>1</dimensions>
+        <isUsed>true</isUsed>
+        <netSVCE>true</netSVCE>
+        <numDimensions>2</numDimensions>
+        <parameterName>KeConctl_ms_NegDCContactorStuckOpenSetTime</parameterName>
+      </globalVariables>
+      <globalVariables type="ModelRefInfoRepo.BuiltinParameter" uuid="b943aa6f-12f8-4d24-9a5a-c728f9d4859c">
+        <datatypeID>5</datatypeID>
+        <dimensions>1</dimensions>
+        <dimensions>1</dimensions>
+        <isUsed>true</isUsed>
+        <netSVCE>true</netSVCE>
+        <numDimensions>2</numDimensions>
+        <parameterName>KeConctl_ms_PrechrgVoltCheckTO</parameterName>
+      </globalVariables>
+      <globalVariables type="ModelRefInfoRepo.BuiltinParameter" uuid="bee05b46-e56a-403f-ba9f-1b5723f7f46c">
+        <datatypeID>5</datatypeID>
+        <dimensions>1</dimensions>
+        <dimensions>1</dimensions>
+        <isUsed>true</isUsed>
+        <netSVCE>true</netSVCE>
+        <numDimensions>2</numDimensions>
+        <parameterName>KeConctl_ms_SystemPrechargeFailSetTime</parameterName>
+      </globalVariables>
+      <globalVariables type="ModelRefInfoRepo.BuiltinParameter" uuid="fc23b750-ba1b-4ca6-97bf-4a9bf1bad4d8">
+        <datatypeID>2</datatypeID>
+        <dimensions>1</dimensions>
+        <dimensions>1</dimensions>
+        <isUsed>true</isUsed>
+        <netSVCE>true</netSVCE>
+        <numDimensions>2</numDimensions>
+        <parameterName>KeConctl_pct_PrechrgVoltCheck</parameterName>
+      </globalVariables>
+      <globalVariables type="ModelRefInfoRepo.BuiltinParameter" uuid="3ab00739-cf06-4cba-b8b8-07228a01a277">
+        <datatypeID>3</datatypeID>
+        <dimensions>1</dimensions>
+        <dimensions>1</dimensions>
+        <isUsed>true</isUsed>
+        <netSVCE>true</netSVCE>
+        <numDimensions>2</numDimensions>
+        <parameterName>KeConctl_A_PrechrgOverCur</parameterName>
+      </globalVariables>
+      <globalVariables type="ModelRefInfoRepo.BuiltinParameter" uuid="d0ca82d4-b03b-4097-848e-456c484c7d03">
+        <datatypeID>3</datatypeID>
+        <dimensions>1</dimensions>
+        <dimensions>1</dimensions>
+        <isUsed>true</isUsed>
+        <netSVCE>true</netSVCE>
+        <numDimensions>2</numDimensions>
+        <parameterName>KeConctl_V_ContactorWeldV</parameterName>
+      </globalVariables>
+      <globalVariables type="ModelRefInfoRepo.BuiltinParameter" uuid="5bbb6b39-3c41-417c-8f07-ed45dcf58a5e">
+        <datatypeID>3</datatypeID>
+        <dimensions>1</dimensions>
+        <dimensions>1</dimensions>
+        <isUsed>true</isUsed>
+        <netSVCE>true</netSVCE>
+        <numDimensions>2</numDimensions>
+        <parameterName>KeConctl_V_PrechgStuckOpenV</parameterName>
+      </globalVariables>
+      <globalVariables type="ModelRefInfoRepo.BuiltinParameter" uuid="c4af0d09-8522-43d4-98ae-2751513006e8">
+        <datatypeID>3</datatypeID>
+        <dimensions>1</dimensions>
+        <dimensions>1</dimensions>
+        <isUsed>true</isUsed>
+        <netSVCE>true</netSVCE>
+        <numDimensions>2</numDimensions>
+        <parameterName>KeConctl_mA_DoubleDCContactorWeldedSetValue</parameterName>
+      </globalVariables>
+      <globalVariables type="ModelRefInfoRepo.BuiltinParameter" uuid="64cdf820-2313-4d99-9540-78aa2b43e393">
+        <datatypeID>3</datatypeID>
+        <dimensions>1</dimensions>
+        <dimensions>1</dimensions>
+        <isUsed>true</isUsed>
+        <netSVCE>true</netSVCE>
+        <numDimensions>2</numDimensions>
+        <parameterName>KeConctl_mv_ContactorClosedVolt</parameterName>
+      </globalVariables>
+      <globalVariables type="ModelRefInfoRepo.BuiltinParameter" uuid="9143b262-97c3-4ba5-9ae9-57a84ee53f6e">
+        <datatypeID>3</datatypeID>
+        <dimensions>1</dimensions>
+        <dimensions>1</dimensions>
+        <isUsed>true</isUsed>
+        <netSVCE>true</netSVCE>
+        <numDimensions>2</numDimensions>
+        <parameterName>KeConctl_nu_ContactorStatusClose</parameterName>
+      </globalVariables>
+      <globalVariables type="ModelRefInfoRepo.BuiltinParameter" uuid="a84e12c4-52c8-4690-94a5-bdf8fad4002e">
+        <datatypeID>3</datatypeID>
+        <dimensions>1</dimensions>
+        <dimensions>1</dimensions>
+        <isUsed>true</isUsed>
+        <netSVCE>true</netSVCE>
+        <numDimensions>2</numDimensions>
+        <parameterName>KeConctl_nu_OpenReq</parameterName>
+      </globalVariables>
+    </interfaceParameterInfo>
+    <messageInfo type="ModelRefInfoRepo.MessageInformation" uuid="4c5ebd93-836d-48b8-8f73-8f7ec391dfd3"/>
+    <methodInfo type="ModelRefInfoRepo.MethodExistenceInfo" uuid="22a84aaf-0028-49cb-82ab-a60112951314">
+      <hasSystemInitializeMethod>true</hasSystemInitializeMethod>
+      <hasTerminateMethod>true</hasTerminateMethod>
+    </methodInfo>
+    <periodicEventPortUnsupportedBlockInfo type="ModelRefInfoRepo.PeriodicEventPortUnsupportedBlockInfo" uuid="814a5d7c-bf6c-45f7-bc33-f10f57a423e5"/>
+    <portGroupsRequireSameRate type="ModelRefInfoRepo.PortGroupsRequireSameRate" uuid="dc9b147f-1064-4aff-9d52-edde54451cb8">
+      <DSMPortGroups type="ModelRefInfoRepo.NameToPortGroupIdxVectMap" uuid="eeb0c19e-b1cb-43e2-b007-7e613adfdf26"/>
+      <GlobalDSMPortGroups type="ModelRefInfoRepo.NameToPortGroupIdxVectMap" uuid="5bf1cd33-8fa0-48a7-aae8-beaa50028049"/>
+      <mergedPortGroups type="ModelRefInfoRepo.NameToPortGroupIdxVectMap" uuid="0f50331c-87f2-4128-8e18-1417f1dbae6d"/>
+    </portGroupsRequireSameRate>
+    <rateBasedMdlGlobalDSMRateSpec type="ModelRefInfoRepo.GlobalDSMRateSpecMap" uuid="f6f30a31-2a13-4fc5-bb04-e13fdd7199b6"/>
+    <rateSpecOfGlobalDSMAccessedByDescExpFcnMdlMap type="ModelRefInfoRepo.GlobalDSMRateSpecMap" uuid="dc1e6156-e9bc-4465-be08-d459460fe1aa"/>
+    <rootBlockDiagramInterface type="ci.Model" uuid="13fb75f9-c374-47d5-8b04-5327269a26bb">
+      <p_RootComponentInterface type="ci.ComponentInterface" uuid="0f4b0105-a3d4-4873-bab0-b0d389ac8a55">
+        <p_InputPorts type="ci.SignalInterface" uuid="94e4e779-0b35-4f28-8359-3f3c599948aa">
+          <p_ComputedNumericDimensions>1.0</p_ComputedNumericDimensions>
+          <p_ComputedSampleTime>.001</p_ComputedSampleTime>
+          <p_ComputedSampleTime>0.0</p_ComputedSampleTime>
+          <p_ComputedType>Contactor_Input</p_ComputedType>
+          <p_SignalName>VeConctl_nu_ContactorInput</p_SignalName>
+        </p_InputPorts>
+        <p_Name>Contactor_Control</p_Name>
+        <p_OutputPorts type="ci.SignalInterface" uuid="e0030604-9444-409f-a67d-a2826d24c995">
+          <p_ComputedNumericDimensions>1.0</p_ComputedNumericDimensions>
+          <p_ComputedSampleTime>.001</p_ComputedSampleTime>
+          <p_ComputedSampleTime>0.0</p_ComputedSampleTime>
+          <p_ComputedType>Contactor_Output</p_ComputedType>
+        </p_OutputPorts>
+        <p_Type>ROOT</p_Type>
+      </p_RootComponentInterface>
+    </rootBlockDiagramInterface>
+    <simulinkFunctions type="ModelRefInfoRepo.SimulinkFunctions" uuid="91e73dd3-e6b6-4685-8bc8-3d74f4d70409">
+      <compSimulinkFunctionCatalog></compSimulinkFunctionCatalog>
+    </simulinkFunctions>
+    <sltpContext type="sltp.mm.core.Context" uuid="5f8bea34-8636-4eee-8cae-00f5fe157b4a">
+      <globalData type="sltp.mm.core.GlobalData" uuid="d49b63fd-6642-4737-a083-ded8bceac6ea">
+        <dataName>portInport</dataName>
+        <type>RootInport</type>
+      </globalData>
+      <globalData type="sltp.mm.core.GlobalData" uuid="eb17df22-a3b3-4083-a8cd-23ce1a381199">
+        <dataName>portOutport</dataName>
+        <type>RootOutport</type>
+      </globalData>
+      <globalData type="sltp.mm.core.GlobalData" uuid="8ff430d6-9027-4dad-a894-891c95edb11a">
+        <dataName>portVeConctl_nu_ContactorInput</dataName>
+        <type>RootInport</type>
+      </globalData>
+      <globalData type="sltp.mm.core.GlobalData" uuid="f8ad60a3-7ff7-47ee-9368-9b1bdf67c273">
+        <dataName>portVeConctl_nu_ContactorOutput</dataName>
+        <type>RootOutport</type>
+      </globalData>
+      <priorityDirection>HighNumberLast</priorityDirection>
+      <unusedTaskIds>1</unusedTaskIds>
+      <editorState type="sltp.mm.core.EditorState" uuid="c10c48b9-050a-4c2e-9625-e1abca4feaad">
+        <isSynchronized>true</isSynchronized>
+        <panelState type="sltp.mm.core.EditorPanelState" uuid="5201ec29-d860-4a9c-91ad-6517356a39e8"/>
+      </editorState>
+      <rootTask type="sltp.mm.core.Task" uuid="826dc1c5-5564-4cf2-aeee-cf000e19b1a5">
+        <context type="sltp.mm.core.Context" uuid="5f8bea34-8636-4eee-8cae-00f5fe157b4a"/>
+        <explicit>false</explicit>
+        <name>Default</name>
+        <priority>-2147483648</priority>
+        <subgraph type="sltp.mm.core.Graph" uuid="6e652b24-6ed2-4c8e-8cb4-fc4525e1b068">
+          <tasks type="sltp.mm.core.Task" uuid="2c715712-8045-4ca6-9244-60d6e673bd3f">
+            <context type="sltp.mm.core.Context" uuid="5f8bea34-8636-4eee-8cae-00f5fe157b4a"/>
+            <explicit>false</explicit>
+            <id>2</id>
+            <isTimed>true</isTimed>
+            <name>D1</name>
+            <priority>40</priority>
+            <rates type="sltp.mm.core.Rate" uuid="e5b1b280-7131-43aa-a473-11e2edece7b9">
+              <annotation>D1</annotation>
+              <color>-436207361</color>
+              <hasBlocks>true</hasBlocks>
+              <identifier>ClassicPeriodicDiscrete0.0010</identifier>
+              <rateSpec type="sltp.mm.core.RateSpec">
+                <period>.001</period>
+              </rateSpec>
+              <sti>0</sti>
+            </rates>
+          </tasks>
+        </subgraph>
+      </rootTask>
+    </sltpContext>
+    <stateWriterToOwnerMap type="ModelRefInfoRepo.StateWriterInfo" uuid="efe826e4-f3cc-406a-812e-b740e962b059"/>
+    <stoClientDataRegistry type="sto.ClientDataRegistry" uuid="8906120e-8e70-405f-bd98-2f876676072b">
+      <dataSets type="sto.ClientClockNamedDataSet" uuid="e45c56e0-40a3-4672-8bf2-76c1d02bc293">
+        <tag>sltpEvents</tag>
+      </dataSets>
+      <dataSets type="sto.ClientTaskHierarchyElementNamedDataSet" uuid="7cccb583-8981-45d0-993e-1c130dff8dd2">
+        <tag>sltpTaskGroups</tag>
+      </dataSets>
+      <dataSets type="sto.ClientTaskHierarchyElementNamedDataSet" uuid="49aa5c25-6622-4f61-a774-ded85f5d91a4">
+        <dSet type="ModelRefInfoRepo.SltpTaskData" uuid="a4e30901-fbfd-4bfb-910e-b8012f9d5687"/>
+        <tSet type="ModelRefInfoRepo.SltpTaskData" uuid="a4e30901-fbfd-4bfb-910e-b8012f9d5687">
+          <dataName>D1</dataName>
+          <linkedSet type="sto.ClientTaskHierarchyElementNamedDataSet" uuid="49aa5c25-6622-4f61-a774-ded85f5d91a4"/>
+          <id type="sto.TaskHierarchyElementId">
+            <id>_task0</id>
+          </id>
+        </tSet>
+        <tag>sltpTasks</tag>
+      </dataSets>
+    </stoClientDataRegistry>
+    <varTsUIDMap type="ModelRefInfoRepo.VarTsUIDMap" uuid="17b978a9-5d4c-47fa-812f-302fba52bad2"/>
+  </ModelRefInfoRepo.ModelRefInfoRoot>
+</MF0>

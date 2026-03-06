@@ -1,0 +1,24 @@
+Requirement ID,Sub-Requirement (if applicable),Evidence / Reason (brief + code snippet or logic reference),Judgement,
+R 1,,"Multiple contactor command enums/values and assignments exist (e.g., CloseNegCont, ClosePosCont, ClosePrechrgCont, OpenNegCont, OpenPosCont, OpenPrechrgCont). Snippet: '*rty_VeConctl_mV_ConCtlCommand = CloseNegCont;'",Satisfied,
+R 2,,Contactor position detection using terminal voltage deltas and coil volt thresholds: 'out_tmp < KeConctl_mv_ContactorClosedVolt' and '*rtu_VeConctl_mV_NegConCoilVolt > KeConctl_mv_CoilVoltThreshold'.,Satisfied,
+R 3,,"No multipack orchestration, pack indexing, or multi-pack selection logic present — only single-pack state machines.",Not Satisfied,Multipack
+R 4,Choose lowest pack when APP_State_ReqMode = Charge,No APP_State_ReqMode input or lowest-pack selection logic; no multi-pack selection code.,Not Satisfied,Multipack
+R 4,After precharge complete perform Bus Join to packs within Bus_Join_Discharge_Voltage,No logic scanning other packs or comparing to Bus_Join_Discharge_Voltage for multi-pack join.,Not Satisfied,Multipack
+R 4,Stagger time between each closing sequence = Bus_Join_Stagger_Time,No Bus_Join_Stagger_Time or inter-pack stagger control; only local per-contactor stagger counters.,Not Satisfied,Multipack
+R 5,Choose highest pack when APP_State_ReqMode = Discharge,No APP_State_ReqMode/mode-based highest-pack selection logic present.,Not Satisfied,Multipack
+R 5,After precharge complete perform Bus Join to packs within Bus_Join_Discharge_Voltage,No multi-pack Bus Join logic present.,Not Satisfied,Multipack
+R 5,Stagger time between each closing sequence = Bus_Join_Stagger_Time,No multi-pack staggering variable or loop; only local timers.,Not Satisfied,Multipack
+R 6,Allow pack to join in Charge mode when Voir diff < Charge_Bus_Join_Voltage,No 'Voir' calculation or comparison to Charge_Bus_Join_Voltage found.,Not Satisfied,Multipack
+R 6,Ramp down current limits 10A/sec until Abs[Systems Current] ≤ Charge_Bus_Join_SysCurrent,No controlled current-ramp logic; only instantaneous current checks and counters.,Not Satisfied,Multipack
+R 7,Allow pack join in Drive mode with Voir and current checks,"No Drive-mode bus-join logic, Drive_Bus_Join_Voltage, or Voir usage present.",Not Satisfied,Multipack
+R 7,Abs[Systems Current] ≤ Discharge_Bus_Join_SysCurrent required,No system-level current gating or comparison to Discharge_Bus_Join_SysCurrent.,Not Satisfied,Multipack
+R 7,Ramp down current limits 30A/sec until Abs[Systems Current] ≤ Discharge_Bus_Join_SysCurrent,No ramp-rate (30 A/s) implementation found.,Not Satisfied,Multipack
+R 8,Precharge retry using next closest pack on first-pack failure,No retry across packs or next-closest-pack selection; only single-pack fail handling and fault setting exist.,Not Satisfied,Multipack
+R 9,General sequencing/state machines present,"State machines and sequencing exist for single-pack sequences (states like Negative_Close, Precharge_Close, Positive_Closed) — but multipack/app-mode orchestration missing.",Partially Satisfied,
+R 10,Full precharge sequence steps (neg close → confirm → precharge → precharge confirm → pos close → pos confirm → open precharge),"Precharge_Control_Seq.c implements the sequence with states and commands: CloseNegCont, ClosePrechrgCont, ClosePosCont, OpenPrechrgCont and checks (e.g., 'out_tmp < KeConctl_pct_PrechrgVoltCheck').",Satisfied,
+R 11,Bus Join sequence (close neg → close pos → confirm closures),Transitions and commands to close negative then positive with status updates like 'PreChargeContactorEvent_NegContConfirmedClosed' and 'PreChargeContactorEvent_BusPrechgComplete'.,Satisfied,
+R 12,Based on direction perform opening sequence per Opening_Sequence_Contactor_Direction,"Code chooses between 'Open_Positive_Then_Negative' and 'Open_Neg_Then_Positive' based on current sign, but no explicit calibration variable 'Opening_Sequence_Contactor_Direction' found.",Partially Satisfied,
+R 12,Determine direction of current,Sign calculation on current: `rtb_Sign = *rtu_VeConctl_mA_Current;` then signum logic used to branch into open-sequence charts.,Satisfied,
+R 12,Determine Negative Contactor is Opened,"Negative open confirmation logic present: voltage delta checks, coil voltage thresholds, counters, and status set to 'PreChargeContactorEvent_NegContConfirmedOpen'.",Satisfied,
+R 12,Determine Positive Contactor is Opened,Positive open confirmation logic present with voltage/coils/counters and status like 'PreChargeContactorEvent_PosContConfirmedOpen' or 'ContactorOpenSeqComplete'.,Satisfied,
+R 13,Calibration mapping (0/1) vs current sign — 4-case mapping,"Both opening orders exist and selection is sign-based, but no explicit calibration parameter 'Opening_Sequence_Contactor_Direction' found to flip mapping as described.",Partially Satisfied,

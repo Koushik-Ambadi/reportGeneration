@@ -1,0 +1,60 @@
+%implements "chartSource" "C"
+%function ChartConfig(block, system) void
+  %createrecord chartConfiguration { ...
+          executeAtInitialization  0 ...
+  }
+  %return chartConfiguration
+%endfunction
+%function ChartDataMap(block, system) void
+  %createrecord ChartDataElements {\
+    NumChartData   6 \
+    ChartDataDefaults {\
+      RecordType   "ChartData"\
+      Dimensions   []\
+      IsTestPoint  0\
+    }\
+    ChartData {\
+      Name         "is_c5_Opening_Seq_Cont_Direction"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "count"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "count"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "count_amp"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "count_amp"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "count_neg"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "count_neg"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "count_pos"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "count_pos"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_active_c5_Opening_Seq_Cont_Direction"\
+      Description  "StateIsActive"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+  }
+  %return ChartDataElements
+%endfunction

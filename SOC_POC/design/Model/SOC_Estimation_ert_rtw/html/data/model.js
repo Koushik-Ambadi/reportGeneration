@@ -1,0 +1,1 @@
+var modelInfo = {model:"SOC_Estimation"};var modelHierarchy=[{model:"SOC_Estimation",relativePath:"_internal.html",parent:"null"},];

@@ -1,0 +1,879 @@
+You are an expert in Model-Based Development (MBD) and Requirements Traceability.
+I will provide:
+
+A list of software/system requirements (as text).
+
+One or more .c files auto-generated from a MATLAB/Simulink model.
+
+Your Task:
+Analyze the .c source files and assess requirement coverage based solely on the presence of relevant logic or structure. The goal is to determine implementation progress, not correctness.
+
+⚙️ Evaluation Rules
+
+Assess whether each requirement is Satisfied, Partially Satisfied, or Not Satisfied.
+
+Base your judgment only on evidence that suggests implementation work (e.g., related function names, variable usage, control structures, or comments).
+
+Do not evaluate correctness, syntax validity, optimization, or coding style.
+
+Ignore whether the code compiles or executes correctly — focus only on traceable progress.
+
+🧩 Conditional / Multi-Branch Requirement Handling
+
+If a requirement contains distinct functional paths, conditional behavior, or alternative logic branches, decompose it into sub-requirements before making your judgment.
+
+Evaluate each sub-requirement separately to reflect coverage for all logical branches.
+
+If a requirement has a single linear behavior, assess it as one unit without decomposition.
+
+🧾 Output Format (Table)
+Requirement ID	Sub-Requirement (if applicable)	Judgment (Satisfied / Partially Satisfied / Not Satisfied)	Evidence / Reason (brief + code snippet or logic reference)	Source File
+Judgment Criteria
+
+Satisfied: Full presence of relevant code structures, functions, or logic indicating the requirement is implemented.
+
+Partially Satisfied: Partial evidence of implementation (e.g., partial logic, placeholders, or incomplete sequences).
+
+Not Satisfied: No identifiable trace of implementation related to the requirement.
+
+
+
+these are my .c files with path:
+slprj/ert/Opening_Seq_Cont_Direction/Opening_Seq_Cont_Direction.c
+/*
+ * File: Opening_Seq_Cont_Direction.c
+ *
+ * Code generated for Simulink model 'Opening_Seq_Cont_Direction'.
+ *
+ * Model version                  : 1.242
+ * Simulink Coder version         : 9.8 (R2022b) 13-May-2022
+ * C/C++ source code generated on : Wed Oct 22 16:12:23 2025
+ *
+ * Target selection: ert.tlc
+ * Embedded hardware selection: ARM Compatible->ARM Cortex-M
+ * Code generation objectives:
+ *    1. Execution efficiency
+ *    2. RAM efficiency
+ *    3. Traceability
+ * Validation result: Not run
+ */
+
+#include "Opening_Seq_Cont_Direction.h"
+#include "PreChargeContactorEvent.h"
+#include "PrechargeContactorState.h"
+#include "PrechargeContactorFailReason.h"
+#include "PrechargeContactorFault.h"
+#include "rtwtypes.h"
+#include <math.h>
+
+/* Named constants for Chart: '<S8>/Open_Neg_Then_Positive' */
+#define Open_IN_Negative_Contactor_Open ((uint8_T)2U)
+#define Open_IN_Positive_Contactor_Open ((uint8_T)4U)
+#define Opening_Se_IN_Open_Seq_Complete ((uint8_T)3U)
+#define Opening_Seq_Cont_IN_Fault_State ((uint8_T)1U)
+
+/* Output and update for referenced model: 'Opening_Seq_Cont_Direction' */
+void Opening_Seq_Cont_Direction(const real32_T *rtu_VeConctl_mA_Current, const
+  real32_T *rtu_VeConctl_mV_NegConCoilVolt, const real32_T
+  *rtu_VeConctl_mV_PosConCoilVolt, const real32_T
+  *rtu_VeConctl_mV_TotalBattPackVo, const real32_T
+  *rtu_VeConctl_mV_TotalLoadVolt, const real32_T
+  *rtu_VeConctl_mV_negTerminalBatt, const real32_T
+  *rtu_VeConctl_mV_negTerminalLoad, const real32_T *rtu_VeConctl_nu_ConctlReq,
+  PreChargeContactorEvent *rty_VeConctl_nu_ContactorStatus,
+  PrechargeContactorState *rty_VeConctl_nu_ConctlCommand,
+  PrechargeContactorFailReason *rty_VeConctl_nu_ContactorFailRe,
+  PrechargeContactorFault *rty_VeConctl_nu_ContactorFault,
+  DW_Opening_Seq_Cont_Directi_f_T *localDW)
+{
+  real_T rtb_RelationalOperator1_j_tmp;
+  real32_T rtb_Sign;
+  real32_T rtb_Sign_tmp;
+  boolean_T rtb_RelationalOperator1_k;
+
+  /* Outputs for Enabled SubSystem: '<S1>/Contactor_Open_Subsystem' incorporates:
+   *  EnablePort: '<S2>/Enable'
+   */
+  /* Outputs for Enabled SubSystem: '<S2>/Opening_Contactor_Seq_Discharge' incorporates:
+   *  EnablePort: '<S7>/Enable'
+   */
+  /* Sum: '<S4>/Sum' incorporates:
+   *  Chart: '<S10>/Open_Positive_Then_Negative'
+   */
+  rtb_Sign_tmp = *rtu_VeConctl_mV_TotalBattPackVo -
+    *rtu_VeConctl_mV_TotalLoadVolt;
+
+  /* End of Outputs for SubSystem: '<S2>/Opening_Contactor_Seq_Discharge' */
+  /* End of Outputs for SubSystem: '<S1>/Contactor_Open_Subsystem' */
+
+  /* Sum: '<S4>/Sum1' */
+  rtb_Sign = *rtu_VeConctl_mV_negTerminalBatt - *rtu_VeConctl_mV_negTerminalLoad;
+
+  /* RelationalOperator: '<S3>/Relational Operator' incorporates:
+   *  Constant: '<S3>/Constant'
+   */
+  rtb_RelationalOperator1_k = (*rtu_VeConctl_nu_ConctlReq == (real32_T)
+    KeConctl_nu_OpenReq);
+
+  /* Switch: '<S4>/Switch' incorporates:
+   *  Abs: '<S4>/Abs'
+   *  Abs: '<S4>/Abs1'
+   *  Constant: '<S4>/Constant'
+   *  Constant: '<S4>/Constant1'
+   *  Constant: '<S4>/Constant2'
+   *  Constant: '<S4>/Constant3'
+   *  Logic: '<S4>/Logical Operator'
+   *  RelationalOperator: '<S4>/Relational Operator'
+   *  RelationalOperator: '<S4>/Relational Operator1'
+   *  Sum: '<S4>/Sum'
+   */
+  if (((real_T)fabsf(rtb_Sign_tmp) > KeConctl_V_PrechrgStuckOpenV) || ((real_T)
+       fabsf(rtb_Sign) > KeConctl_V_PrechrgStuckOpenV)) {
+    rtb_RelationalOperator1_j_tmp = KeConctl_nu_ContactorStatusOpen;
+  } else {
+    rtb_RelationalOperator1_j_tmp = (real_T)KeConctl_nu_ContactorStatusClose;
+  }
+
+  /* Outputs for Enabled SubSystem: '<S1>/Contactor_Open_Subsystem' incorporates:
+   *  EnablePort: '<S2>/Enable'
+   */
+  /* Logic: '<S3>/Logical Operator' incorporates:
+   *  Constant: '<S3>/Constant1'
+   *  Constant: '<S6>/Constant'
+   *  Constant: '<S6>/Constant1'
+   *  Constant: '<S6>/Constant2'
+   *  Logic: '<S6>/Logical Operator'
+   *  RelationalOperator: '<S3>/Relational Operator1'
+   *  RelationalOperator: '<S6>/Relational Operator'
+   *  RelationalOperator: '<S6>/Relational Operator1'
+   *  RelationalOperator: '<S6>/Relational Operator2'
+   *  Switch: '<S4>/Switch'
+   */
+  if ((rtb_RelationalOperator1_j_tmp == KeConctl_nu_ContactorStatusOpen) &&
+      rtb_RelationalOperator1_k) {
+    boolean_T guard1;
+
+    /* Signum: '<S6>/Sign' */
+    rtb_Sign = *rtu_VeConctl_mA_Current;
+    if (rtb_Sign < 0.0F) {
+      rtb_Sign = -1.0F;
+    } else {
+      rtb_Sign = (real32_T)(rtb_Sign > 0.0F ? (int32_T)1 : (int32_T)0);
+    }
+
+    /* End of Signum: '<S6>/Sign' */
+
+    /* Outputs for Enabled SubSystem: '<S2>/Opening_Contactor_Seq_Discharge' incorporates:
+     *  EnablePort: '<S7>/Enable'
+     */
+    if (rtb_Sign == -1.0F) {
+      /* Chart: '<S10>/Open_Positive_Then_Negative' */
+      if ((uint32_T)localDW->is_active_c3_Opening_Seq_Cont_D == 0U) {
+        localDW->is_active_c3_Opening_Seq_Cont_D = 1U;
+        localDW->count = 0.0;
+        localDW->count_neg = 0.0;
+        localDW->count_amp = 0.0;
+        localDW->count_pos = 0.0;
+        localDW->count_stag = 0.0;
+        localDW->is_c3_Opening_Seq_Cont_Directio =
+          Open_IN_Positive_Contactor_Open;
+        localDW->VeConctl_nu_ConctlCommand = OpenPosCont;
+      } else {
+        guard1 = False;
+        switch (localDW->is_c3_Opening_Seq_Cont_Directio) {
+         case Opening_Seq_Cont_IN_Fault_State:
+          if (localDW->count > (real_T)KeConctl_ms_ContactorWeldTO) {
+            localDW->is_c3_Opening_Seq_Cont_Directio =
+              Open_IN_Negative_Contactor_Open;
+            localDW->VeConctl_nu_ConctlCommand = OpenNegCont;
+          }
+          break;
+
+         case Open_IN_Negative_Contactor_Open:
+          localDW->VeConctl_nu_ConctlCommand = OpenNegCont;
+          if (localDW->count_neg > (real_T)KeConctl_ms_ContactorWeldTO) {
+            localDW->VeConctl_nu_ContactorFailReason = NegContFailToOpen;
+            guard1 = True;
+          } else {
+            rtb_Sign_tmp = fabsf(*rtu_VeConctl_mV_negTerminalBatt -
+                                 *rtu_VeConctl_mV_negTerminalLoad);
+            rtb_RelationalOperator1_k = ((rtb_Sign_tmp > (real32_T)
+              KeConctl_mv_ContactorClosedVolt) && (((real_T)
+              *rtu_VeConctl_mV_NegConCoilVolt < KeConctl_mv_CoilVoltThreshold) &&
+              (localDW->count_stag > (real_T)KeConctl_ms_ContactorStgrTime)));
+            if (rtb_RelationalOperator1_k) {
+              localDW->is_c3_Opening_Seq_Cont_Directio =
+                Opening_Se_IN_Open_Seq_Complete;
+              localDW->VeConctl_nu_ContactorStatus =
+                PreChargeContactorEvent_ContactorOpenSeqComplete;
+            } else if (localDW->count_amp > (real_T)
+                       KeConctl_ms_DoubleDCContactorWeldedSetTime) {
+              localDW->VeConctl_nu_ContactorFailReason = DoubleDCContWelded;
+              guard1 = True;
+            } else {
+              if ((real_T)fabsf(*rtu_VeConctl_mV_negTerminalBatt -
+                                *rtu_VeConctl_mV_negTerminalLoad) <
+                  KeConctl_mv_ContactorWeldV) {
+                localDW->count_neg++;
+              } else {
+                localDW->count_neg = 0.0;
+              }
+
+              if (*rtu_VeConctl_mA_Current > (real32_T)
+                  KeConctl_mA_DoubleDCContactorWeldedSetValue) {
+                localDW->count_amp++;
+              } else {
+                localDW->count_amp = 0.0;
+              }
+
+              if (rtb_Sign_tmp > (real32_T)KeConctl_mv_ContactorClosedVolt) {
+                localDW->count_stag++;
+              } else {
+                localDW->count_stag = 0.0;
+              }
+            }
+          }
+          break;
+
+         case Opening_Se_IN_Open_Seq_Complete:
+          break;
+
+         default:
+          /* case IN_Positive_Contactor_Open: */
+          localDW->VeConctl_nu_ConctlCommand = OpenPosCont;
+          rtb_RelationalOperator1_k = (((real_T)rtb_Sign_tmp >
+            KeConctl_V_PrechrgStuckOpenV) && ((real_T)
+            *rtu_VeConctl_mV_PosConCoilVolt < KeConctl_mv_CoilVoltThreshold) &&
+            (localDW->count_pos > (real_T)KeConctl_ms_ContactorStgrTime));
+          if (rtb_RelationalOperator1_k) {
+            localDW->count = 0.0;
+            if (fabsf(*rtu_VeConctl_mV_negTerminalBatt -
+                      *rtu_VeConctl_mV_negTerminalLoad) < (real32_T)
+                KeConctl_mv_ContactorClosedVolt) {
+              localDW->VeConctl_nu_ContactorStatus =
+                PreChargeContactorEvent_PosContConfirmedOpen;
+              localDW->is_c3_Opening_Seq_Cont_Directio =
+                Open_IN_Negative_Contactor_Open;
+              localDW->VeConctl_nu_ConctlCommand = OpenNegCont;
+            } else {
+              localDW->is_c3_Opening_Seq_Cont_Directio =
+                Opening_Se_IN_Open_Seq_Complete;
+              localDW->VeConctl_nu_ContactorStatus =
+                PreChargeContactorEvent_ContactorOpenSeqComplete;
+            }
+          } else if (localDW->count >= (real_T)KeConctl_ms_ContactorWeldTO) {
+            localDW->VeConctl_nu_ContactorFailReason = PosContFailToOpen;
+            localDW->VeConctl_nu_ContactorStatus =
+              PreChargeContactorEvent_PosContConfirmedOpen;
+            localDW->is_c3_Opening_Seq_Cont_Directio =
+              Opening_Seq_Cont_IN_Fault_State;
+            localDW->VeConctl_nu_ContactorFault = PosDCContactorWelded;
+          } else {
+            if (fabsf(*rtu_VeConctl_mV_TotalBattPackVo -
+                      *rtu_VeConctl_mV_TotalLoadVolt) < (real32_T)
+                KeConctl_V_ContactorWeldV) {
+              localDW->count++;
+            } else {
+              localDW->count = 0.0;
+            }
+
+            if ((real_T)fabsf(*rtu_VeConctl_mV_TotalBattPackVo -
+                              *rtu_VeConctl_mV_TotalLoadVolt) >
+                KeConctl_V_PrechrgStuckOpenV) {
+              localDW->count_pos++;
+            } else {
+              localDW->count_pos = 0.0;
+            }
+          }
+          break;
+        }
+
+        if (guard1) {
+          localDW->VeConctl_nu_ContactorStatus =
+            PreChargeContactorEvent_NegContConfirmedOpen;
+          localDW->is_c3_Opening_Seq_Cont_Directio =
+            Opening_Seq_Cont_IN_Fault_State;
+          if (localDW->VeConctl_nu_ContactorFailReason == NegContFailToOpen) {
+            localDW->VeConctl_nu_ContactorFault = NegDCContactorWelded;
+          } else {
+            localDW->VeConctl_nu_ContactorFault = DoubleDCContactorWelded;
+          }
+        }
+      }
+
+      /* SignalConversion generated from: '<S7>/VeConctl_nu_ConctlCommand' */
+      *rty_VeConctl_nu_ConctlCommand = localDW->VeConctl_nu_ConctlCommand;
+
+      /* SignalConversion generated from: '<S7>/VeConctl_nu_ContactorFailReason' */
+      *rty_VeConctl_nu_ContactorFailRe =
+        localDW->VeConctl_nu_ContactorFailReason;
+
+      /* SignalConversion generated from: '<S7>/VeConctl_nu_ContactorFault' */
+      *rty_VeConctl_nu_ContactorFault = localDW->VeConctl_nu_ContactorFault;
+
+      /* SignalConversion generated from: '<S7>/VeConctl_nu_ContactorStatus' */
+      *rty_VeConctl_nu_ContactorStatus = localDW->VeConctl_nu_ContactorStatus;
+    }
+
+    /* End of Outputs for SubSystem: '<S2>/Opening_Contactor_Seq_Discharge' */
+
+    /* Outputs for Enabled SubSystem: '<S2>/Opening_Contactor_Seq_Charge' incorporates:
+     *  EnablePort: '<S5>/Enable'
+     */
+    if ((rtb_Sign == 0.0F) || (rtb_Sign == 1.0F)) {
+      /* Chart: '<S8>/Open_Neg_Then_Positive' */
+      if ((uint32_T)localDW->is_active_c5_Opening_Seq_Cont_D == 0U) {
+        localDW->is_active_c5_Opening_Seq_Cont_D = 1U;
+        localDW->count_c = 0.0;
+        localDW->count_neg_m = 0.0;
+        localDW->count_pos_g = 0.0;
+        localDW->is_c5_Opening_Seq_Cont_Directio =
+          Open_IN_Negative_Contactor_Open;
+        localDW->VeConctl_nu_ConctlCommand_h = OpenNegCont;
+      } else {
+        guard1 = False;
+        switch (localDW->is_c5_Opening_Seq_Cont_Directio) {
+         case Opening_Seq_Cont_IN_Fault_State:
+          if (localDW->count_neg_m > (real_T)KeConctl_ms_ContactorWeldTO) {
+            localDW->is_c5_Opening_Seq_Cont_Directio =
+              Open_IN_Positive_Contactor_Open;
+            localDW->VeConctl_nu_ConctlCommand_h = OpenPosCont;
+          }
+          break;
+
+         case Open_IN_Negative_Contactor_Open:
+          localDW->VeConctl_nu_ConctlCommand_h = OpenNegCont;
+          rtb_RelationalOperator1_j_tmp = (real_T)fabsf
+            (*rtu_VeConctl_mV_negTerminalBatt - *rtu_VeConctl_mV_negTerminalLoad);
+          rtb_RelationalOperator1_k = ((rtb_RelationalOperator1_j_tmp >
+            KeConctl_V_PrechrgStuckOpenV) && (((real_T)
+            *rtu_VeConctl_mV_NegConCoilVolt < KeConctl_mv_CoilVoltThreshold) &&
+            (localDW->count_neg_m > (real_T)KeConctl_ms_ContactorStgrTime)));
+          if (rtb_RelationalOperator1_k) {
+            if ((real_T)fabsf(*rtu_VeConctl_mV_TotalBattPackVo -
+                              *rtu_VeConctl_mV_TotalLoadVolt) <
+                KeConctl_V_PrechrgStuckOpenV) {
+              localDW->VeConctl_nu_ContactorStatus_n =
+                PreChargeContactorEvent_NegContConfirmedOpen;
+              localDW->is_c5_Opening_Seq_Cont_Directio =
+                Open_IN_Positive_Contactor_Open;
+              localDW->VeConctl_nu_ConctlCommand_h = OpenPosCont;
+            } else {
+              localDW->is_c5_Opening_Seq_Cont_Directio =
+                Opening_Se_IN_Open_Seq_Complete;
+              localDW->VeConctl_nu_ContactorStatus_n =
+                PreChargeContactorEvent_ContactorOpenSeqComplete;
+            }
+          } else if (localDW->count_neg_m > (real_T)KeConctl_ms_ContactorWeldTO)
+          {
+            localDW->VeConctl_nu_ContactorFailReas_d = NegContFailToOpen;
+            localDW->VeConctl_nu_ContactorStatus_n =
+              PreChargeContactorEvent_NegContConfirmedOpen;
+            localDW->is_c5_Opening_Seq_Cont_Directio =
+              Opening_Seq_Cont_IN_Fault_State;
+            localDW->VeConctl_nu_ContactorFault_f = NegDCContactorWelded;
+          } else {
+            if (rtb_RelationalOperator1_j_tmp < KeConctl_mv_ContactorWeldV) {
+              localDW->count_neg_m++;
+            } else {
+              localDW->count_neg_m = 0.0;
+            }
+
+            if (rtb_RelationalOperator1_j_tmp > KeConctl_V_PrechrgStuckOpenV) {
+              localDW->count_neg_m++;
+            } else {
+              localDW->count_neg_m = 0.0;
+            }
+          }
+          break;
+
+         case Opening_Se_IN_Open_Seq_Complete:
+          break;
+
+         default:
+          /* case IN_Positive_Contactor_Open: */
+          localDW->VeConctl_nu_ConctlCommand_h = OpenPosCont;
+          rtb_RelationalOperator1_k = (((real_T)(real32_T)
+            (*rtu_VeConctl_mV_TotalBattPackVo - *rtu_VeConctl_mV_TotalLoadVolt) >
+            KeConctl_V_PrechrgStuckOpenV) && ((real_T)
+            *rtu_VeConctl_mV_PosConCoilVolt < KeConctl_mv_CoilVoltThreshold) &&
+            (localDW->count_pos_g > (real_T)KeConctl_ms_ContactorStgrTime));
+          if (rtb_RelationalOperator1_k) {
+            localDW->count_neg_m = 0.0;
+            localDW->is_c5_Opening_Seq_Cont_Directio =
+              Opening_Se_IN_Open_Seq_Complete;
+            localDW->VeConctl_nu_ContactorStatus_n =
+              PreChargeContactorEvent_ContactorOpenSeqComplete;
+          } else if (localDW->count_c > (real_T)KeConctl_ms_ContactorWeldTO) {
+            localDW->VeConctl_nu_ContactorFailReas_d = PosContFailToOpen;
+            guard1 = True;
+          } else if (localDW->count_amp_p > (real_T)
+                     KeConctl_ms_DoubleDCContactorWeldedSetTime) {
+            localDW->VeConctl_nu_ContactorFailReas_d = DoubleDCContWelded;
+            guard1 = True;
+          } else {
+            rtb_RelationalOperator1_j_tmp = (real_T)fabsf
+              (*rtu_VeConctl_mV_TotalBattPackVo - *rtu_VeConctl_mV_TotalLoadVolt);
+            if (rtb_RelationalOperator1_j_tmp < KeConctl_mv_ContactorWeldV) {
+              localDW->count_c++;
+            } else {
+              localDW->count_c = 0.0;
+            }
+
+            if (*rtu_VeConctl_mA_Current > (real32_T)
+                KeConctl_mA_DoubleDCContactorWeldedSetValue) {
+              localDW->count_amp_p++;
+            } else {
+              localDW->count_amp_p = 0.0;
+            }
+
+            if (rtb_RelationalOperator1_j_tmp > KeConctl_V_PrechrgStuckOpenV) {
+              localDW->count_pos_g++;
+            } else {
+              localDW->count_pos_g = 0.0;
+            }
+          }
+          break;
+        }
+
+        if (guard1) {
+          localDW->VeConctl_nu_ContactorStatus_n =
+            PreChargeContactorEvent_PosContConfirmedOpen;
+          localDW->is_c5_Opening_Seq_Cont_Directio =
+            Opening_Seq_Cont_IN_Fault_State;
+          if (localDW->VeConctl_nu_ContactorFailReas_d == PosContFailToOpen) {
+            localDW->VeConctl_nu_ContactorFault_f = PosDCContactorWelded;
+          }
+
+          if (localDW->VeConctl_nu_ContactorFailReas_d == NegContFailToOpen) {
+            localDW->VeConctl_nu_ContactorFault_f = NegDCContactorWelded;
+          }
+
+          if (localDW->VeConctl_nu_ContactorFailReas_d == DoubleDCContWelded) {
+            localDW->VeConctl_nu_ContactorFault_f = DoubleDCContactorWelded;
+          }
+        }
+      }
+
+      /* End of Chart: '<S8>/Open_Neg_Then_Positive' */
+
+      /* SignalConversion generated from: '<S5>/VeConctl_nu_ConctlCommand' */
+      *rty_VeConctl_nu_ConctlCommand = localDW->VeConctl_nu_ConctlCommand_h;
+
+      /* SignalConversion generated from: '<S5>/VeConctl_nu_ContactorFailReason' */
+      *rty_VeConctl_nu_ContactorFailRe =
+        localDW->VeConctl_nu_ContactorFailReas_d;
+
+      /* SignalConversion generated from: '<S5>/VeConctl_nu_ContactorFault' */
+      *rty_VeConctl_nu_ContactorFault = localDW->VeConctl_nu_ContactorFault_f;
+
+      /* SignalConversion generated from: '<S5>/VeConctl_nu_ContactorStatus' */
+      *rty_VeConctl_nu_ContactorStatus = localDW->VeConctl_nu_ContactorStatus_n;
+    }
+
+    /* End of Outputs for SubSystem: '<S2>/Opening_Contactor_Seq_Charge' */
+  }
+
+  /* End of Logic: '<S3>/Logical Operator' */
+  /* End of Outputs for SubSystem: '<S1>/Contactor_Open_Subsystem' */
+}
+
+/*
+ * File trailer for generated code.
+ *
+ * [EOF]
+ */
+
+
+
+C:\Users\koushik\Desktop\newProj\slprj\ert\Precharge_Control_Seq\Precharge_Control_Seq.c
+/*
+ * File: Precharge_Control_Seq.c
+ *
+ * Code generated for Simulink model 'Precharge_Control_Seq'.
+ *
+ * Model version                  : 1.184
+ * Simulink Coder version         : 9.8 (R2022b) 13-May-2022
+ * C/C++ source code generated on : Wed Oct 22 16:12:29 2025
+ *
+ * Target selection: ert.tlc
+ * Embedded hardware selection: ARM Compatible->ARM Cortex-M
+ * Code generation objectives:
+ *    1. Execution efficiency
+ *    2. RAM efficiency
+ *    3. Traceability
+ * Validation result: Not run
+ */
+
+#include "Precharge_Control_Seq.h"
+#include "PreChargeContactorEvent.h"
+#include "PrechargeContactorState.h"
+#include "PrechargeContactorFailReason.h"
+#include "PrechargeContactorFault.h"
+#include "rtwtypes.h"
+#include <math.h>
+
+/* Named constants for Chart: '<S1>/BMS_Con_Closing_seq_Prechrg_Bus' */
+#define Pr_IN_Positive_Contactor_Closed ((uint8_T)2U)
+#define Pr_IN_Precharge_Contactor_Close ((uint8_T)4U)
+#define Pre_IN_Negative_Contactor_Close ((uint8_T)1U)
+#define Precha_IN_Precharge_Fault_State ((uint8_T)5U)
+#define Precharge_IN_Precharge_Complete ((uint8_T)3U)
+
+/* Output and update for referenced model: 'Precharge_Control_Seq' */
+void Precharge_Control_Seq(const real32_T *rtu_VeShunt_mA_Current, const
+  real32_T *rtu_VeConctl_mV_TotalBattPackVo, const real32_T
+  *rtu_VeConctl_mV_TotalLoadVolt, const real32_T
+  *rtu_VeConctl_mV_negTerminalBatt, const real32_T
+  *rtu_VeConctl_mV_negTerminalLoad, const real32_T
+  *rtu_VeConctl_mV_NegConCoilVolt, const real32_T
+  *rtu_VeConctl_mV_PosConCoilVolt, PreChargeContactorEvent
+  *rty_VeConctl_nu_ContactorStatus, PrechargeContactorState
+  *rty_VeConctl_mV_ConCtlCommand, PrechargeContactorFailReason
+  *rty_VeConctl_mV_ContactorFailRe, PrechargeContactorFault
+  *rty_VeConctl_mV_ContactorFault, Precharge_Control_Seq_DW_f *localDW)
+{
+  /* Outputs for Atomic SubSystem: '<Root>/Contactor_Close_Seq_Subsystem' */
+  /* Chart: '<S1>/BMS_Con_Closing_seq_Prechrg_Bus' */
+  if ((uint32_T)localDW->is_active_c3_Precharge_Control_ == 0U) {
+    localDW->is_active_c3_Precharge_Control_ = 1U;
+    localDW->count = 0U;
+    localDW->count_stag = 0.0;
+    localDW->count_pre = 0.0;
+    localDW->count_pos = 0.0;
+    localDW->is_c3_Precharge_Control_Seq = Pre_IN_Negative_Contactor_Close;
+    *rty_VeConctl_mV_ConCtlCommand = CloseNegCont;
+  } else {
+    boolean_T guard1;
+    guard1 = False;
+    switch (localDW->is_c3_Precharge_Control_Seq) {
+     case Pre_IN_Negative_Contactor_Close:
+      {
+        real32_T out_tmp;
+        boolean_T out;
+        *rty_VeConctl_mV_ConCtlCommand = CloseNegCont;
+        out_tmp = fabsf(*rtu_VeConctl_mV_negTerminalBatt -
+                        *rtu_VeConctl_mV_negTerminalLoad);
+        out = ((out_tmp < (real32_T)KeConctl_mv_ContactorClosedVolt) &&
+               (((real_T)*rtu_VeConctl_mV_NegConCoilVolt >
+                 KeConctl_mv_CoilVoltThreshold) && (localDW->count_stag >
+                 (real_T)KeConctl_ms_ContactorStgrTime)));
+        if (out) {
+          out = ((*rtu_VeConctl_mV_negTerminalLoad > 30.0F) && (fabsf
+                  (*rtu_VeConctl_mV_TotalBattPackVo -
+                   *rtu_VeConctl_mV_TotalLoadVolt) > (real32_T)
+                  KeConctl_mv_ContactorClosedVolt));
+          if (out) {
+            *rty_VeConctl_nu_ContactorStatus =
+              PreChargeContactorEvent_NegContConfirmedClosed;
+            localDW->count = 0U;
+            localDW->is_c3_Precharge_Control_Seq =
+              Pr_IN_Precharge_Contactor_Close;
+            *rty_VeConctl_mV_ConCtlCommand = ClosePrechrgCont;
+          } else {
+            *rty_VeConctl_nu_ContactorStatus =
+              PreChargeContactorEvent_NegContConfirmedClosed;
+            localDW->count = 0U;
+            localDW->is_c3_Precharge_Control_Seq =
+              Pr_IN_Positive_Contactor_Closed;
+            *rty_VeConctl_mV_ConCtlCommand = ClosePosCont;
+          }
+        } else if (localDW->count > KeConctl_ms_NegDCContactorStuckOpenSetTime)
+        {
+          *rty_VeConctl_mV_ContactorFailRe = NegContFailToClose;
+          *rty_VeConctl_nu_ContactorStatus =
+            PreChargeContactorEvent_NegContConfirmedClosed;
+          localDW->count = 0U;
+          localDW->is_c3_Precharge_Control_Seq = Precha_IN_Precharge_Fault_State;
+          if (*rty_VeConctl_mV_ContactorFailRe == NegContFailToClose) {
+            *rty_VeConctl_mV_ContactorFault = NegContactorStuckOpen;
+          }
+
+          if (*rty_VeConctl_mV_ContactorFailRe == PrechargeOverCurrent) {
+            *rty_VeConctl_mV_ContactorFault = PrechrgOvercurrent;
+          }
+
+          if (*rty_VeConctl_mV_ContactorFailRe == PrechargeTimeOut) {
+            *rty_VeConctl_mV_ContactorFault = PrechrgTimeout;
+          }
+
+          if (*rty_VeConctl_mV_ContactorFailRe == SystemPrechargeFail) {
+            *rty_VeConctl_mV_ContactorFault = PrechrgFail;
+          }
+
+          if (*rty_VeConctl_mV_ContactorFailRe == PosContFailToClose) {
+            *rty_VeConctl_mV_ContactorFault = PosContactorStuckOpen;
+          }
+        } else {
+          if (out_tmp > (real32_T)KeConctl_V_PrechgStuckOpenV) {
+            uint32_T tmp;
+            tmp = (uint32_T)localDW->count + 1U;
+            if ((uint32_T)localDW->count + 1U > 65535U) {
+              tmp = 65535U;
+            }
+
+            localDW->count = (uint16_T)tmp;
+          } else {
+            localDW->count = 0U;
+          }
+
+          if (out_tmp < (real32_T)KeConctl_mv_ContactorClosedVolt) {
+            localDW->count_stag++;
+          } else {
+            localDW->count_stag = 0.0;
+          }
+        }
+      }
+      break;
+
+     case Pr_IN_Positive_Contactor_Closed:
+      {
+        *rty_VeConctl_mV_ConCtlCommand = ClosePosCont;
+        if ((real_T)localDW->count > KeConctl_ms_PosDCContactorStuckOpenSetTime)
+        {
+          *rty_VeConctl_mV_ContactorFailRe = PosContFailToClose;
+          *rty_VeConctl_nu_ContactorStatus =
+            PreChargeContactorEvent_PosContConfirmedClosed;
+          localDW->is_c3_Precharge_Control_Seq = Precha_IN_Precharge_Fault_State;
+          if (*rty_VeConctl_mV_ContactorFailRe == NegContFailToClose) {
+            *rty_VeConctl_mV_ContactorFault = NegContactorStuckOpen;
+          }
+
+          if (*rty_VeConctl_mV_ContactorFailRe == PrechargeOverCurrent) {
+            *rty_VeConctl_mV_ContactorFault = PrechrgOvercurrent;
+          }
+
+          if (*rty_VeConctl_mV_ContactorFailRe == PrechargeTimeOut) {
+            *rty_VeConctl_mV_ContactorFault = PrechrgTimeout;
+          }
+
+          if (*rty_VeConctl_mV_ContactorFailRe == SystemPrechargeFail) {
+            *rty_VeConctl_mV_ContactorFault = PrechrgFail;
+          }
+
+          if (*rty_VeConctl_mV_ContactorFailRe == PosContFailToClose) {
+            *rty_VeConctl_mV_ContactorFault = PosContactorStuckOpen;
+          }
+        } else {
+          real_T out_tmp_0;
+          boolean_T out;
+          out_tmp_0 = (real_T)fabsf(*rtu_VeConctl_mV_TotalBattPackVo -
+            *rtu_VeConctl_mV_TotalLoadVolt);
+          out = ((out_tmp_0 < KeConctl_V_PrechrgStuckOpenV) && (((real_T)
+                   *rtu_VeConctl_mV_PosConCoilVolt >
+                   KeConctl_mv_CoilVoltThreshold) && (localDW->count_pos >
+                   (real_T)KeConctl_ms_ContactorStgrTime)));
+          if (out) {
+            localDW->is_c3_Precharge_Control_Seq =
+              Precharge_IN_Precharge_Complete;
+            *rty_VeConctl_mV_ConCtlCommand = OpenPrechrgCont;
+            *rty_VeConctl_nu_ContactorStatus =
+              PreChargeContactorEvent_BusPrechgComplete;
+          } else {
+            if (out_tmp_0 > KeConctl_V_PrechrgStuckOpenV) {
+              uint32_T tmp;
+              tmp = (uint32_T)localDW->count + 1U;
+              if ((uint32_T)localDW->count + 1U > 65535U) {
+                tmp = 65535U;
+              }
+
+              localDW->count = (uint16_T)tmp;
+            } else {
+              localDW->count = 0U;
+            }
+
+            if (out_tmp_0 < KeConctl_V_PrechrgStuckOpenV) {
+              localDW->count_pos++;
+            } else {
+              localDW->count_pos = 0.0;
+            }
+          }
+        }
+      }
+      break;
+
+     case Precharge_IN_Precharge_Complete:
+      *rty_VeConctl_mV_ConCtlCommand = OpenPrechrgCont;
+      break;
+
+     case Pr_IN_Precharge_Contactor_Close:
+      {
+        real32_T out_tmp;
+        *rty_VeConctl_mV_ConCtlCommand = ClosePrechrgCont;
+        out_tmp = fabsf(*rtu_VeConctl_mV_TotalBattPackVo -
+                        *rtu_VeConctl_mV_TotalLoadVolt);
+        if ((out_tmp < (real32_T)KeConctl_pct_PrechrgVoltCheck) &&
+            (localDW->count_pre > (real_T)KeConctl_ms_ContactorStgrTime)) {
+          localDW->count_pre = 0.0;
+          *rty_VeConctl_nu_ContactorStatus =
+            PreChargeContactorEvent_BusPrechgComplete;
+          localDW->count = 0U;
+          localDW->count_SO = 0.0;
+          localDW->CountOC = 0.0;
+          localDW->is_c3_Precharge_Control_Seq = Pr_IN_Positive_Contactor_Closed;
+          *rty_VeConctl_mV_ConCtlCommand = ClosePosCont;
+        } else if (localDW->CountOC > (real_T)KeConctl_ms_PrechrgOverCurTime) {
+          *rty_VeConctl_mV_ContactorFailRe = PrechargeOverCurrent;
+          guard1 = True;
+        } else if (localDW->count > KeConctl_ms_PrechrgVoltCheckTO) {
+          *rty_VeConctl_mV_ContactorFailRe = PrechargeTimeOut;
+          guard1 = True;
+        } else if (localDW->count_SO > (real_T)
+                   KeConctl_ms_SystemPrechargeFailSetTime) {
+          *rty_VeConctl_mV_ContactorFailRe = SystemPrechargeFail;
+          guard1 = True;
+        } else {
+          if (*rtu_VeShunt_mA_Current > (real32_T)KeConctl_A_PrechrgOverCur) {
+            localDW->CountOC++;
+          } else {
+            localDW->CountOC = 0.0;
+          }
+
+          if ((real_T)fabsf(*rtu_VeConctl_mV_TotalBattPackVo -
+                            *rtu_VeConctl_mV_TotalLoadVolt) >
+              KeConctl_V_PrechrgStuckOpenV) {
+            localDW->count_SO++;
+          } else {
+            localDW->count_SO = 0.0;
+          }
+
+          if ((real_T)*rtu_VeConctl_mV_TotalLoadVolt <
+              KeConctl_pct_PrechargeTimeoutPercentage) {
+            uint32_T tmp;
+            tmp = (uint32_T)localDW->count + 1U;
+            if ((uint32_T)localDW->count + 1U > 65535U) {
+              tmp = 65535U;
+            }
+
+            localDW->count = (uint16_T)tmp;
+          } else {
+            localDW->count = 0U;
+          }
+
+          if (out_tmp < (real32_T)KeConctl_pct_PrechrgVoltCheck) {
+            localDW->count_pre++;
+          } else {
+            localDW->count_pre = 0.0;
+          }
+        }
+      }
+      break;
+
+     default:
+      /* case IN_Precharge_Fault_State: */
+      break;
+    }
+
+    if (guard1) {
+      *rty_VeConctl_nu_ContactorStatus =
+        PreChargeContactorEvent_BusPrechgComplete;
+      localDW->count = 0U;
+      localDW->count_SO = 0.0;
+      localDW->CountOC = 0.0;
+      localDW->is_c3_Precharge_Control_Seq = Precha_IN_Precharge_Fault_State;
+      if (*rty_VeConctl_mV_ContactorFailRe == NegContFailToClose) {
+        *rty_VeConctl_mV_ContactorFault = NegContactorStuckOpen;
+      }
+
+      if (*rty_VeConctl_mV_ContactorFailRe == PrechargeOverCurrent) {
+        *rty_VeConctl_mV_ContactorFault = PrechrgOvercurrent;
+      }
+
+      if (*rty_VeConctl_mV_ContactorFailRe == PrechargeTimeOut) {
+        *rty_VeConctl_mV_ContactorFault = PrechrgTimeout;
+      }
+
+      if (*rty_VeConctl_mV_ContactorFailRe == SystemPrechargeFail) {
+        *rty_VeConctl_mV_ContactorFault = PrechrgFail;
+      }
+
+      if (*rty_VeConctl_mV_ContactorFailRe == PosContFailToClose) {
+        *rty_VeConctl_mV_ContactorFault = PosContactorStuckOpen;
+      }
+    }
+  }
+
+  /* End of Chart: '<S1>/BMS_Con_Closing_seq_Prechrg_Bus' */
+  /* End of Outputs for SubSystem: '<Root>/Contactor_Close_Seq_Subsystem' */
+}
+
+/*
+ * File trailer for generated code.
+ *
+ * [EOF]
+ */
+
+
+these are my requirements:
+
+Requirement ID	Requirement Name	Requirement Description
+R 1	Contactor Control Function	"BMS shall be able to operate all the Contactors defined in Interface control specification. 
+ "
+R 2	Contactor Position Determination	"BMS shall determine contactor position feedback whether the contactor is Open or closed Using Auxiliary interface connections on the following contactors
+ 
+1. Main HV Contactor (pos)
+2.Main HV Contactor (neg) 
+3.DCFC HV Contactor (neg)
+4.DCFC HV Contactor (pos)
+ "
+R 3	Contactor Operation Multipack	BMS shall be able to operate contactors in a Multipack configuration.
+R 4	Contactor Operation - Charge	" 
+ 
+When BMS receives  APP_State_ReqMode =Charge(0x2)  or Fast Charge(0x4) BMS shall consider the Pack with Lowest Pack Voltage to Perform BMS contactor Closing sequence- Precharging the Bus. 
+Once the BMS contactor Closing sequence- Precharging the Bus is complete.  BMS shall perform the BMS Contactor Closing sequence- Bus Join to all the Packs within the Voltage = Bus_Join_Discharge_Voltage
+BMS shall have Stagger time between each closing sequence = Bus_Join_Stagger_Time
+ 
+ 
+ 
+ "
+R 5	 Contactor Operation - Discharge	"When BMS receives  APP_State_ReqMode =Discharge(0x3) BMS shall consider the Pack with Highest Pack Voltage to Perform BMS contactor Closing sequence- Precharging the Bus. 
+Once the BMS contactor Closing sequence- Precharging the Bus is complete. BMS shall perform the BMS Contactor Closing sequence- Bus Join to all the Packs within the Voltage = Bus_Join_Discharge_Voltage
+BMS shall have Stagger time between each closing sequence = Bus_Join_Stagger_Time"
+R 6	Charge Bus Join Feature	"This feature is to allow Pack to join the bus while Battery system is in Charge Mode in order to allow all the system packs to reach top of charge and balance the system.
+The system shall allow packs to BMS Contactor Closing sequence- Bus Join when the Voir (Calculated Open Circuit Voltage) of the Pack is within the acceptable range. Abs[Voir Between Pack that will Join the Bus - Systems Voir] < Charge_Bus_Join_Voltage
+Battery System shall ramp down the Charge/Discharge current Limits 10A/sec till Abs[Systems Current] ≤ Charge_Bus_Join_SysCurrent"
+R 7	Driving Bus Join Feature	"This feature is to allow Pack to join the bus while Battery system is in Drive Mode 
+System shall allow packs to BMS Contactor Closing sequence- Bus Join when the Voir (Calculated Open Circuit Voltage) and current is within the acceptable range. Abs[Voir Between Pack that will Join the Bus - Systems Voir] |< Drive_Bus_Join_Voltage
+Battery Abs[Systems Current] ≤ Discharge_Bus_Join_SysCurrent_Limit
+Battery System shall ramp down the Charge/Discharge current Limits 30A/sec till Abs[Systems Current] ≤ Discharge_Bus_Join_SysCurrent"
+R 8	Precharge Retry Feature	If BMS fails to perform BMS contactor Closing sequence- Precharging the Bus with first Pack shall retry using the next Closest Pack voltage until all the Packs are failed determining System_Precharge_Fail fault. 
+R 9	Contactor Operation sequence	
+R 10	BMS contactor Closing sequence- Precharging the Bus	"BMS shall be able to perform the Contactor closing sequence to precharge the Bus as Follows. 
+ 
+1. Close Negative Contactor 
+2. Determine the Negative Contactor is Closed
+2. Once the Negative Contactor is closed, Close Prechage Contactor 
+3. Determined the Bus is Precharged
+5. Once the Bus is Precharged, Close the Positive contactor
+6. Determine the Positive Contactor is closed, then Open the Precharge contactor
+ "
+R 11	BMS Contactor Closing sequence- Bus Join	"BMS shall be able to perform the Contactor closing sequence to Join the precharged Bus as Follows. 
+ 
+1. Close Negative Contactor 
+2. Close the Positive contactor
+3. Determine the Positive Contactor is closed
+4. Determine the Negative Contactor is Closed
+ "
+R 12	 BMS Contactor Opening sequence	"BMS shall be able to perform the Contactor Opening sequence to Exit the Bus as Follows. 
+ 
+1.Determin the direction of current 
+2. Base on the direction of current determine opening sequence as per = ""Opening_Sequence_Contactor_Direction""
+3. Determine the Negative Contactor is Opened
+4. Determine the Positive Contactor is Opened
+ 
+""Opening_Sequence_Contactor_Direction"" shall be a calibration
+ "
+R 13	Opening_Sequence_Contactor_Direction	"If Opening_Sequence_Contactor_Direction = 1 and If the Current ≥ 0 
+BMS shall be able to perform the Contactor Opening sequence as Follows=  Open Positive contactor Then Open Negative contactor
+ 
+If Opening_Sequence_Contactor_Direction = 1 and If the Current < 0 
+BMS shall be able to perform the Contactor Opening sequence as Follows=  Open Negative contactor Then Open Positive contactor
+ 
+If Opening_Sequence_Contactor_Direction = 0 and If the Current ≥ 0 
+BMS shall be able to perform the Contactor Opening sequence as Follows=  Open Negative contactor Then Open Positive contactor
+ 
+If Opening_Sequence_Contactor_Direction = 0 and If the Current < 0 
+BMS shall be able to perform the Contactor Opening sequence as Follows=  Open Positive contactor Then Open Negative contactor
+ "
+
+

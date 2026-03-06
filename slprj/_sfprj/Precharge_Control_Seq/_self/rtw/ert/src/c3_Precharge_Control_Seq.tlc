@@ -1,0 +1,74 @@
+%implements "chartSource" "C"
+%function ChartConfig(block, system) void
+  %createrecord chartConfiguration { ...
+          executeAtInitialization  0 ...
+  }
+  %return chartConfiguration
+%endfunction
+%function ChartDataMap(block, system) void
+  %createrecord ChartDataElements {\
+    NumChartData   8 \
+    ChartDataDefaults {\
+      RecordType   "ChartData"\
+      Dimensions   []\
+      IsTestPoint  0\
+    }\
+    ChartData {\
+      Name         "is_c3_Precharge_Control_Seq"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "count"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "count"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "count_SO"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "count_SO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "CountOC"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "CountOC"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "count_stag"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "count_stag"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "count_pre"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "count_pre"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "count_pos"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "count_pos"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_active_c3_Precharge_Control_Seq"\
+      Description  "StateIsActive"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+  }
+  %return ChartDataElements
+%endfunction
